@@ -1,0 +1,382 @@
+Nom : Twelve Data
+
+URL : https://api.twelvedata.com
+
+Limitations : 800 crédits/jour
+
+Configurer la variable d'environnement TWELVE_DATA_API_KEY avec votre clé personnelle.
+
+Endpoints intéressants :
+
+- /time_series
+
+Infos sur time_series:
+
+Obligations pour avoir un résultat :
+
+- ?interval  : Période d'échantillon
+
+• Court terme (Intraday) : 1min, 5min, 15min, 30min, 45min
+• Moyen terme (Heures) : 1h, 2h, 4h, 8h
+• Long terme (Macro / Tendances) : 1day, 1week, 1month
+
+
+- ?symbol : symbole d'une donnée voulue
+
+Valeurs:
+
+• Datetime = date de l'intervalle
+• Open = ouverture du 1er jour de la semaine/du mois.
+• High = prix le plus haut atteint durant la semaine/le mois.
+• Low = prix le plus bas atteint durant la semaine/le mois.
+• Close = clôture du dernier jour de la semaine/du mois.
+• Volume = somme des volumes.
+
+
+Exemple d'url possible : "https://api.twelvedata.com/time_series?apikey=VOTRE_CLE_API&symbol=aapl&interval=1week&country=United States"
+
+Résultat:
+
+{
+    "meta": {
+        "symbol": "AAPL",
+        "interval": "1week",
+        "currency": "USD",
+        "exchange_timezone": "America/New_York",
+        "exchange": "NASDAQ",
+        "mic_code": "XNGS",
+        "type": "Common Stock"
+    },
+    "values": [
+        {
+            "datetime": "2026-11-23",
+            "open": "347.87000",
+            "high": "353.89",
+            "low": "345.44000",
+            "close": "352.84",
+            "volume": "59293760"
+        },
+        {
+            "datetime": "2026-11-16",
+            "open": "357.13000",
+            "high": "357.13000",
+            "low": "340.56000",
+            "close": "342.56000",
+            "volume": "243509000"
+        },
+        {
+            "datetime": "2026-11-09",
+            "open": "345",
+            "high": "360.82999",
+            "low": "344.78000",
+            "close": "356.26999",
+            "volume": "184865200"
+        },
+        {
+            "datetime": "2026-11-02",
+            "open": "342.67001",
+            "high": "355.38000",
+            "low": "325.32999",
+            "close": "342.37000",
+            "volume": "337938100"
+        },
+        {
+            "datetime": "2026-10-26",
+            "open": "343.92001",
+            "high": "351.42999",
+            "low": "334.35001",
+            "close": "344.63000",
+            "volume": "228866000"
+        },
+        {
+            "datetime": "2026-10-19",
+            "open": "340.78000",
+            "high": "351.73001",
+            "low": "338.70001",
+            "close": "347.73001",
+            "volume": "192477300"
+        },
+        {
+            "datetime": "2026-10-12",
+            "open": "338.22000",
+            "high": "348.14999",
+            "low": "337.60001",
+            "close": "343.45999",
+            "volume": "214659200"
+        },
+        {
+            "datetime": "2026-10-05",
+            "open": "332.82001",
+            "high": "341.57001",
+            "low": "330.62000",
+            "close": "336.64001",
+            "volume": "172211400"
+        },
+        {
+            "datetime": "2026-09-28",
+            "open": "340.37000",
+            "high": "342.98999",
+            "low": "325.81000",
+            "close": "333.69000",
+            "volume": "190872300"
+        },
+        {
+            "datetime": "2026-09-21",
+            "open": "335.28000",
+            "high": "345.34000",
+            "low": "333.049988",
+            "close": "341.070007",
+            "volume": "162105400"
+        },
+        {
+            "datetime": "2026-09-14",
+            "open": "334.79001",
+            "high": "338.48999",
+            "low": "328.35001",
+            "close": "336.13000",
+            "volume": "230286700"
+        },
+        {
+            "datetime": "2026-09-07",
+            "open": "317.10001",
+            "high": "336.22000",
+            "low": "309.89999",
+            "close": "332.26999",
+            "volume": "221845900"
+        },
+        {
+            "datetime": "2026-08-31",
+            "open": "319.60001",
+            "high": "330.81000",
+            "low": "312.79999",
+            "close": "319.97000",
+            "volume": "205019200"
+        },
+        {
+            "datetime": "2026-08-24",
+            "open": "311.47000",
+            "high": "322.37000",
+            "low": "308.20999",
+            "close": "319.70001",
+            "volume": "165636500"
+        },
+        {
+            "datetime": "2026-08-17",
+            "open": "306.20999",
+            "high": "320.28000",
+            "low": "302.94000",
+            "close": "309.35001",
+            "volume": "229935400"
+        },
+        {
+            "datetime": "2026-08-10",
+            "open": "306.82999",
+            "high": "309.97000",
+            "low": "300.57001",
+            "close": "305.92999",
+            "volume": "192525700"
+        },
+        {
+            "datetime": "2026-08-03",
+            "open": "309.57999",
+            "high": "316.29001",
+            "low": "301.32001",
+            "close": "313.32999",
+            "volume": "273068900"
+        },
+        {
+            "datetime": "2026-07-27",
+            "open": "334.54001",
+            "high": "344.57001",
+            "low": "300",
+            "close": "308.91000",
+            "volume": "364861000"
+        },
+        {
+            "datetime": "2026-07-20",
+            "open": "333.51001",
+            "high": "334.37000",
+            "low": "319.35001",
+            "close": "333.019989",
+            "volume": "221893000"
+        },
+        {
+            "datetime": "2026-07-13",
+            "open": "317.019989",
+            "high": "334.98999",
+            "low": "311.91000",
+            "close": "333.73999",
+            "volume": "266929900"
+        },
+        {
+            "datetime": "2026-07-06",
+            "open": "307.35999",
+            "high": "316.91000",
+            "low": "307",
+            "close": "315.32001",
+            "volume": "219660300"
+        },
+        {
+            "datetime": "2026-06-29",
+            "open": "286.73001",
+            "high": "309.42001",
+            "low": "279.85001",
+            "close": "308.63000",
+            "volume": "257044200"
+        },
+        {
+            "datetime": "2026-06-22",
+            "open": "297.31000",
+            "high": "302.42001",
+            "low": "273.75",
+            "close": "283.78000",
+            "volume": "518761900"
+        },
+        {
+            "datetime": "2026-06-15",
+            "open": "294.12000",
+            "high": "302.070007",
+            "low": "291.70001",
+            "close": "298.010010",
+            "volume": "214314300"
+        },
+        {
+            "datetime": "2026-06-08",
+            "open": "308.73999",
+            "high": "317.39999",
+            "low": "287.38000",
+            "close": "291.13000",
+            "volume": "282165800"
+        },
+        {
+            "datetime": "2026-06-01",
+            "open": "309.63000",
+            "high": "316.94000",
+            "low": "305.019989",
+            "close": "307.34000",
+            "volume": "254400900"
+        },
+        {
+            "datetime": "2026-05-25",
+            "open": "309.56000",
+            "high": "315",
+            "low": "307.67001",
+            "close": "312.059998",
+            "volume": "216678600"
+        },
+        {
+            "datetime": "2026-05-18",
+            "open": "300.23999",
+            "high": "311.39999",
+            "low": "294.91000",
+            "close": "308.82001",
+            "volume": "201591700"
+        },
+        {
+            "datetime": "2026-05-11",
+            "open": "291.98001",
+            "high": "303.20001",
+            "low": "290.23001",
+            "close": "300.23001",
+            "volume": "230867400"
+        },
+        {
+            "datetime": "2026-05-04",
+            "open": "279.66000",
+            "high": "294.76001",
+            "low": "274.85999",
+            "close": "293.32001",
+            "volume": "252233300"
+        }
+    ],
+    "status": "ok"
+}
+
+
+price
+
+prix direct: "https://api.twelvedata.com/price?apikey=VOTRE_CLE_API&symbol=NVDA&country=United States"
+
+Résultat:
+
+{
+    "price": "153.645"
+}
+
+Params à prendre en compte : symbol
+
+
+Symboles
+
+
+1. Métaux Précieux (Precious Metals)
+
+• Or (Gold) : XAU/USD (Spot) | GC (Future) — Alternatif : GLD
+• Argent (Silver) : XAG/USD (Spot) | SI (Future) — Alternatif : SLV
+• Platine (Platinum) : XPT/USD (Spot) | PL (Future) — Alternatif : PPLT
+• Palladium (Palladium) : XPD/USD (Spot) | PA (Future) — Alternatif : PALL
+
+2. Métaux Industriels & "Lourds" (Base Metals)
+
+• Cuivre (Copper) : HG (Future) | XCU/USD (Spot) — Alternatif : CPER
+• Plomb (Lead) : PB (LME) — Alternatif : DBB (Panier métaux de base)
+• Aluminium (Aluminum) : ALI (Future) | AH (LME) — Alternatif : JJU ou AA (Alcoa)
+• Nickel (Nickel) : NI (LME) — Alternatif : JJN
+• Zinc (Zinc) : ZN (LME) — Alternatif : DBB
+• Étain (Tin) : SN (LME) — Alternatif : JJT
+• Minerai de fer (Iron Ore) : TIO (Future) — Alternatif : VALE ou RIO (Minières)
+• Lithium (Lithium) : LTH (Future) — Alternatif : LIT (ETF Lithium & Batteries)
+• Cobalt (Cobalt) : COB (Future) — Alternatif : BATT (ETF Métaux batteries)
+
+3. Énergie (Energy)
+
+• Pétrole Brent (Brent Crude) : BRENT (Spot) | BZ (Future) — Alternatif : BNO
+• Pétrole WTI (WTI Crude) : WTI/USD (Spot) | CL (Future) — Alternatif : USO
+• Gaz Naturel (Natural Gas) : NG (Future) | XNG/USD (Spot) — Alternatif : UNG
+• Fioul domestique (Heating Oil) : HO (Future) — Alternatif : UHN
+• Essence sans plomb (RBOB Gasoline) : RB (Future) — Alternatif : UGA
+• Charbon (Coal) : MTF (Future API2) — Alternatif : BTU (Peabody Energy) ou KOL
+• Uranium (Uranium) : UX (Future) — Alternatif : URA ou CCJ (Cameco)
+
+4. Agriculture & "Softs" (Grains & Soft Commodities)
+
+• Blé (Wheat) : ZW (Future CBOT) — Alternatif : WEAT
+• Maïs (Corn) : ZC (Future CBOT) — Alternatif : CORN
+• Soja (Soybeans) : ZS (Future CBOT) — Alternatif : SOYB
+• Riz (Rough Rice) : ZR (Future CBOT) — Alternatif : DBA (Panier agricole)
+• Sucre (Sugar #11) : SB (Future ICE) — Alternatif : CANE
+• Café (Coffee Arabica / Robusta) : KC (Arabica ICE) | RC (Robusta) — Alternatif : JO
+• Cacao (Cocoa) : CC (Future ICE) — Alternatif : NIB
+• Coton (Cotton #2) : CT (Future ICE) — Alternatif : BAL
+• Huile de Palme (Palm Oil) : FCPO (Bursa Malaysia) — Alternatif : DBA (Panier agricole)
+
+5. Élevage & Viande (Livestock)
+
+• Bovins de boucherie (Live Cattle) : LE (Future CME) — Alternatif : COW (ETN Bétail)
+• Bovins d'engraissement (Feeder Cattle) : GF (Future CME) — Alternatif : COW
+• Porcs charcutiers (Lean Hogs) : HE (Future CME) — Alternatif : COW
+
+6. Autres Ressources Essentielles
+
+• Lait (Milk Class III) : DC (Future CME) — Pas d'ETF dédié ; proxy agroalimentaire : KHC ou GIS
+• Bois de charpente (Lumber) : LBR (Future CME) — Alternatif : WOOD ou CUT (ETF Bois/Forêt)
+• Crédits Carbone (Carbon Allowances) : ECF (EUA) — Alternatif : KRBN (ETF Crédits Carbone mondiaux)
+
+7. Monnaies (Forex - Tous gratuits en Spot sur Twelve Data)
+
+Note : Sur les marchés financiers, le Dollar américain est souvent la devise de référence (cotée au dénominateur).
+• Euro / Dollar : EUR/USD (Valeur de 1 € en $)
+• Livre Sterling / Dollar : GBP/USD (Valeur de 1 £ en $)
+• Indice Dollar (Force globale du USD) : DXY ou UUP (ETF Dollar Index)
+• Dollar / Dirham Marocain : USD/MAD (ou EUR/MAD)
+• Dollar / Dirham des Émirats (AED) : USD/AED (ou EUR/AED)
+• Dollar / Peso Mexicain : USD/MXN (Le peso le plus échangé au monde)
+• Dollar / Peso Argentin ou Chilien : USD/ARS | USD/CLP (Très corrélé au cuivre)
+
+8. Composants Informatiques (RAM, Processeurs & Semi-conducteurs)
+
+Comme expliqué précédemment, il n'existe pas de ticker pour une barrette de RAM ou un CPU brut sur Twelve Data. On utilise les ETF sectoriels et les constructeurs leaders qui répliquent directement le prix des puces :
+• Indice Global Semi-conducteurs (Baromètre général Tech) : SOXX ou SMH (ETF)
+• Mémoire RAM & Stockage Flash (DRAM / NAND) : MU (Micron Technology — proxy direct des prix de la RAM)
+• Processeurs (CPU) & Cartes Graphiques (GPU) : AMD (AMD), INTC (Intel), NVDA (Nvidia)
+• Fonderie & Gravure de puces (Fabrication mondiale) : TSM (TSMC), ASML (ASML)
