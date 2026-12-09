@@ -142,19 +142,78 @@ for commodity in commodities.values():
     # RÉCUPÉRATION DES DONNÉES
     # ================================
         try:
-
+            # Laisse passer au plus une requête toutes les 8 secondes.
+            time.sleep(DELAI_ENTRE_REQUETES)
             response = requests.get(url_api, timeout=600)
             response.raise_for_status()  # Lève une erreur si problème réseau
             
             # Conversion de la réponse en JSON Python
             reponse_json = response.json()
-            teams_data = reponse_json.get("response", [])
-            print(f" {len(teams_data)} equipes recuperees depuis l'API")
+            commodities_data = reponse_json
+            print(f" {len(commodities.values())} ressources recuperees depuis l'API pour '{commodity_name}' - '{interval}'")
             
         except requests.exceptions.RequestException as e:
-            print(f" Erreur lors de la recuperation des donnees depuis l'API: {e}")
+            print(f" Erreur lors de la recuperation des donnees depuis l'API pour '{commodity_name}' - '{interval}': {e}")
             exit(1)  # Quitte le script avec un code d'erreur
             
         # ================================
-        # TRAITEMENT DE CHAQUE EQUIPE
+        # TRAITEMENT DE CHAQUE RESSOURCE
         # ================================
+        if isinstance(commodities_data, dict):
+            try:
+                # Extraction des meta informations de la resssource
+                meta = commodities_data.get("meta", {})
+                symbol = meta.get("symbol", "Symbole inconnu")
+                interval_commodity = meta.get("interval", "Intervalle inconnu")
+                currency = meta.get("currency", "Devise inconnue")
+                exchange_timezone = meta.get("exchange_timezone", "Fuseau horaire inconnu")
+                exchange = meta.get("exchange", "Bourse inconnue")
+                mic_code = meta.get("mic_code", "Code MIC inconnu")
+                type = meta.get("type", "Type inconnu")
+                
+                values = commodities_data.get("values", [])
+                valeurs = []
+                for value in values:
+                    datetime = value.get("datetime", "Date et Heure inconnue")
+                    open_price = value.get("open", "Prix d'ouverture inconnu")
+                    high_price = value.get("high", "Prix le plus haut inconnu")
+                    low_price = value.get("low", "Prix le plus bas inconnu")
+                    close_price = value.get("close", "Prix de clôture inconnu")
+                    volume = value.get("volume", "Volume inconnu")
+                
+                    valeurs.append({
+                        "DATE": datetime,
+                        "PRIX OUVERTURE": open_price,
+                        "PRIX PLUS HAUT": high_price,
+                        "PRIX PLUS BAS": low_price,
+                        "PRIX DE CLÔTURE": close_price,
+                        "VOLUME": volume
+                    })
+                # Création du dossier pour la ressource et l'intervalle si nécessaire
+                dossier_league = os.path.join(DOSSIER_PRINCIPAL, f"{commodity_name}", f"{interval}")
+                os.makedirs(dossier_league, exist_ok=True)
+                
+                # Chemin complet du fichier JSON pour la ressource
+                chemin_fichier_json = os.path.join(dossier_league, f"{commodity_name}.json")
+                
+                # Metadonnées et informations de la ressource
+                metadata = {
+                    "DONNEES GENERALES DE LA RESSOURCE": {
+                        "SYMBOL": symbol,
+                        "INTERVALLE": interval_commodity,
+                        "DEVISE": currency,
+                        "FUSEAU HORAIRE DE LA BOURSE": exchange_timezone,
+                        "BOURSE": exchange,
+                        "CODE MIC": mic_code,
+                        "TYPE": type
+                    },
+                    "VALEURS DE LA RESSOURCE": valeurs
+                }
+                    
+                # Sauvegarde des données dans un fichier JSON
+                with open(chemin_fichier_json, 'w', encoding='utf-8') as f:
+                    json.dump(metadata, f, ensure_ascii=False, indent=4)
+                print(f" Fichier cree '{commodity_name}' : '{interval}' sauvegardees dans '{chemin_fichier_json}'")
+            
+            except Exception as e:
+                print(f" Erreur lors du traitement de la ressource '{commodity_name}' - '{interval}': {e}")
