@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 # Dossier principal
-DOSSIER_PRINCIPAL = "./data/"
+DOSSIER_PRINCIPAL = "./data/Series_temporelles"
 
 commodities = {
     # --- 1. MÉTAUX PRÉCIEUX ---
