@@ -20,123 +20,130 @@ DOSSIER_PRINCIPAL = "./data/"
 commodities = {
     # --- 1. MÉTAUX PRÉCIEUX ---
     # Or (Gold)
-    "Or": "GLD",
+    "Or": {"symbol": "GLD", "country": "United States"},
     # Argent (Silver)
-    "Argent": "SLV",
+    "Argent": {"symbol": "SLV", "country": "United States"},
     # Platine (Platinum)
-    "Platine": "PPLT",
+    "Platine": {"symbol": "PPLT", "country": "United States"},
     # Palladium
-    "Palladium": "PALL",
+    "Palladium": {"symbol": "PALL", "country": "United States"},
 
     # --- 2. MÉTAUX INDUSTRIELS & LOURDS ---
     # Cuivre (Copper)
-    "Cuivre": "CPER",
-    # Plomb (Lead)
-    "Plomb": "PB",
+    "Cuivre": {"symbol": "CPER", "country": "United States"},
+    # Plomb : PB correspond à une banque; aucun symbole direct Basic confirmé.
+    "Plomb": {"symbol": "PB", "country": "United States"},
     # Zinc
-    "Zinc": "DBB",
+    "Zinc": {"symbol": "DBB", "country": "United States"},
     # Aluminium
-    "Aluminium": "JJU",
-    # Nickel
-    "Nickel": "JJN",
+    "Aluminium": {"symbol": "DBB", "country": "United States"},
+    # ETF US de minières de nickel, pas le cours du nickel lui-même.
+    "Nickel": {"symbol": "NIKL", "country": "United States"},
     # Étain (Tin)
-    "Étain": "JJT",
+    "Étain": {"symbol": "XME", "country": "United States"},
     # Minerai de fer (Iron Ore - Proxy Vale)
-    "Minerai de fer": "VALE",
+    "Minerai de fer": {"symbol": "VALE", "country": "United States"},
     # Lithium
-    "Lithium": "LIT",
+    "Lithium": {"symbol": "LIT", "country": "United States"},
     # Cobalt & Métaux pour batteries
-    "Cobalt & métaux pour batteries": "BATT",
+    "Cobalt & métaux pour batteries": {"symbol": "BATT", "country": "United States"},
 
     # --- 3. ÉNERGIE ---
     # Pétrole Brent (Brent Crude)
-    "Pétrole Brent": "BNO",
+    "Pétrole Brent": {"symbol": "BNO", "country": "United States"},
     # Pétrole WTI (WTI Crude)
-    "Pétrole WTI": "USO",
+    "Pétrole WTI": {"symbol": "USO", "country": "United States"},
     # Gaz Naturel (Natural Gas)
-    "Gaz naturel": "UNG",
-    # Fioul domestique (Heating Oil)
-    "Fioul domestique": "UHN",
+    "Gaz naturel": {"symbol": "UNG", "country": "United States"},
+    #Fioul domestique (Heating Oil)
+    "Fioul domestique": {"symbol": "DBO", "country": "United States"},
     # Essence sans plomb (RBOB Gasoline)
-    "Essence sans plomb": "UGA",
+    "Essence sans plomb": {"symbol": "UGA", "country": "United States"},
     # Charbon (Coal - Proxy Peabody Energy)
-    "Charbon": "BTU",
+    "Charbon": {"symbol": "BTU", "country": "United States"},
     # Uranium
-    "Uranium": "URA",
+    "Uranium": {"symbol": "URA", "country": "United States"},
 
     # --- 4. AGRICULTURE & SOFTS ---
     # Blé (Wheat)
-    "Blé": "WEAT",
+    "Blé": {"symbol": "WEAT", "country": "United States"},
     # Maïs (Corn)
-    "Maïs": "CORN",
+    "Maïs": {"symbol": "CORN", "country": "United States"},
     # Soja (Soybeans)
-    "Soja": "SOYB",
+    "Soja": {"symbol": "SOYB", "country": "United States"},
     # Sucre (Sugar)
-    "Sucre": "CANE",
+    "Sucre": {"symbol": "CANE", "country": "United States"},
     # Café (Coffee)
-    "Café": "JO",
-    # Cacao (Cocoa)
-    "Cacao": "NIB",
+    "Café": {"symbol": "JVA", "country": "United States"},
+    # DBA est un ETF US de contrats agricoles diversifiés, pas le cours isolé du cacao.
+    "Cacao": {"symbol": "DBA", "country": "United States"},
     # Coton (Cotton)
-    "Coton": "BAL",
+    "Coton": {"symbol": "LEVI", "country": "United States"},
     # Riz & Huile de Palme (Panier agricole global)
-    "Riz & huile de palme": "DBA",
+    "Riz & huile de palme": {"symbol": "DBA", "country": "United States"},
 
     # --- 5. ÉLEVAGE & VIANDE ---
-    # Bovins de boucherie, Bovins d'engraissement & Porcs charcutiers (Panier bétail)
-    "Bovins de boucherie, bovins d'engraissement & porcs charcutiers": "COW",
+    "Bovins de boucherie": {"symbol": "CATL", "country": "United States"},
 
     # --- 6. AUTRES RESSOURCES ESSENTIELLES ---
     # Lait (Milk - Proxy industrie laitière Kraft Heinz)
-    "Lait": "KHC",
+    "Lait": {"symbol": "KHC", "country": "United States"},
     # Bois de charpente (Lumber)
-    "Bois de charpente": "WOOD",
+    "Bois de charpente": {"symbol": "WOOD", "country": "United States"},
     # Crédits Carbone (Carbon Allowances)
-    "Crédits carbone": "KRBN",
+    "Crédits carbone": {"symbol": "KRBN", "country": "United States"},
 
     # --- 7. MONNAIES (FOREX) ---
-    # Euro / Dollar US
-    "Euro / Dollar US": "EUR/USD",
-    # Livre Sterling / Dollar US
-    "Livre sterling / Dollar US": "GBP/USD",
+    # Euro - Dollar US
+    "Euro - Dollar US": {"symbol": "EUR/USD", "country": None},
+    # Livre Sterling - Dollar US
+    "Livre sterling - Dollar US": {"symbol": "GBP/USD", "country": None},
     # Indice Dollar US (Force globale du dollar)
-    "Indice Dollar US": "UUP",
-    # Dollar US / Dirham Marocain
-    "Dollar US / Dirham marocain": "USD/MAD",
-    # Dollar US / Dirham des Émirats (AED)
-    "Dollar US / Dirham des Émirats": "USD/AED",
-    # Dollar US / Peso Mexicain
-    "Dollar US / Peso mexicain": "USD/MXN",
-    # Dollar US / Peso Argentin
-    "Dollar US / Peso argentin": "USD/ARS",
-    # Dollar US / Peso Chilien
-    "Dollar US / Peso chilien": "USD/CLP",
+    "Indice Dollar US": {"symbol": "UUP", "country": "United States"},
+    # Dollar US - Dirham Marocain
+    "Dollar US - Dirham marocain": {"symbol": "USD/MAD", "country": None},
+    # Dollar US - Dirham des Émirats (AED)
+    "Dollar US - Dirham des Émirats": {"symbol": "USD/AED", "country": None},
+    # Dollar US - Peso Mexicain
+    "Dollar US - Peso mexicain": {"symbol": "USD/MXN", "country": None},
+    # Dollar US - Peso Argentin
+    "Dollar US - Peso argentin": {"symbol": "USD/ARS", "country": None},
+    # Dollar US - Peso Chilien
+    "Dollar US - Peso chilien": {"symbol": "USD/CLP", "country": None},
 
     # --- 8. COMPOSANTS INFORMATIQUES & SEMI-CONDUCTEURS ---
     # Indice Global Semi-conducteurs
-    "Indice global des semi-conducteurs": "SMH",
+    "Indice global des semi-conducteurs": {"symbol": "SMH", "country": "United States"},
     # Mémoire RAM & Stockage Flash NAND (Micron Technology)
-    "Mémoire RAM & stockage Flash NAND": "MU",
+    "Mémoire RAM & stockage Flash NAND": {"symbol": "MU", "country": "United States"},
     # Processeurs CPU & GPU (AMD)
-    "Processeurs CPU & GPU (AMD)": "AMD",
+    "Processeurs CPU & GPU (AMD)": {"symbol": "AMD", "country": "United States"},
     # Processeurs CPU (Intel)
-    "Processeurs CPU (Intel)": "INTC",
+    "Processeurs CPU (Intel)": {"symbol": "INTC", "country": "United States"},
     # Cartes Graphiques GPU & IA (Nvidia)
-    "Cartes graphiques GPU & IA (Nvidia)": "NVDA",
+    "Cartes graphiques GPU & IA (Nvidia)": {"symbol": "NVDA", "country": "United States"},
     # Fonderie & Fabrication de puces (TSMC)
-    "Fonderie & fabrication de puces (TSMC)": "TSM",
+    "Fonderie & fabrication de puces (TSMC)": {"symbol": "TSM", "country": "United States"},
     # Machines de gravure de puces (ASML)
-    "Machines de gravure de puces (ASML)": "ASML",
+    "Machines de gravure de puces (ASML)": {"symbol": "ASML", "country": "United States"},
 }
 
 intervals = ["1day", "1week", "1month"]
+DELAI_ENTRE_REQUETES = 8  # L'offre Basic est limitée à 8 crédits par minute.
 api_key = os.environ["TWELVE_DATA_API_KEY"]
 # ================================
 # URL DE L'API JSON
 # ================================
-for commodity in commodities.values():
+for commodity_name, commodity_info in commodities.items():
+    commodity_code = commodity_info["symbol"]
+    country = commodity_info["country"]
+    exchange = commodity_info.get("exchange")
     for interval in intervals:
-        url_api= f"https://api.twelvedata.com/time_series?apikey={api_key}&symbol={commodity}&interval={interval}&country=United States"
+        url_api= f"https://api.twelvedata.com/time_series?apikey={api_key}&symbol={commodity_code}&interval={interval}"
+        if exchange:
+            url_api += f"&exchange={exchange}"
+        elif country:
+            url_api += f"&country={country}"
 
     # ================================
     # RÉCUPÉRATION DES DONNÉES
@@ -149,6 +156,13 @@ for commodity in commodities.values():
             
             # Conversion de la réponse en JSON Python
             reponse_json = response.json()
+            if not isinstance(reponse_json, dict) or reponse_json.get("status") != "ok":
+                message = reponse_json.get("message", "réponse Twelve Data invalide") if isinstance(reponse_json, dict) else "réponse JSON invalide"
+                print(f" Erreur API pour '{commodity_name}' - '{interval}': {message}")
+                continue
+            if not isinstance(reponse_json.get("values"), list) or not reponse_json["values"]:
+                print(f" Aucune donnée reçue pour '{commodity_name}' - '{interval}'; aucun fichier créé.")
+                continue
             commodities_data = reponse_json
             print(f" {len(commodities.values())} ressources recuperees depuis l'API pour '{commodity_name}' - '{interval}'")
             
@@ -190,7 +204,8 @@ for commodity in commodities.values():
                         "VOLUME": volume
                     })
                 # Création du dossier pour la ressource et l'intervalle si nécessaire
-                dossier_league = os.path.join(DOSSIER_PRINCIPAL, f"{commodity_name}", f"{interval}")
+                nom_ressource_fichier = commodity_name.replace("/", "-")
+                dossier_league = os.path.join(DOSSIER_PRINCIPAL, nom_ressource_fichier, interval)
                 os.makedirs(dossier_league, exist_ok=True)
                 
                 # Chemin complet du fichier JSON pour la ressource

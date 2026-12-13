@@ -1,0 +1,253 @@
+{
+    "DONNEES GENERALES DE LA RESSOURCE": {
+        "SYMBOL": "USD/ARS",
+        "INTERVALLE": "1day",
+        "DEVISE": "Devise inconnue",
+        "FUSEAU HORAIRE DE LA BOURSE": "Fuseau horaire inconnu",
+        "BOURSE": "Bourse inconnue",
+        "CODE MIC": "Code MIC inconnu",
+        "TYPE": "Physical Currency"
+    },
+    "VALEURS DE LA RESSOURCE": [
+        {
+            "DATE": "2026-12-14",
+            "PRIX OUVERTURE": "1631.34783",
+            "PRIX PLUS HAUT": "1636.20453",
+            "PRIX PLUS BAS": "1627.82177",
+            "PRIX DE CLÔTURE": "1633.97283",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-13",
+            "PRIX OUVERTURE": "1630.00376",
+            "PRIX PLUS HAUT": "1635.56039",
+            "PRIX PLUS BAS": "1627.2613",
+            "PRIX DE CLÔTURE": "1631.00309",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-12",
+            "PRIX OUVERTURE": "1629.36245",
+            "PRIX PLUS HAUT": "1635.50638",
+            "PRIX PLUS BAS": "1627.48665",
+            "PRIX DE CLÔTURE": "1630.02759",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-11",
+            "PRIX OUVERTURE": "1627.61442",
+            "PRIX PLUS HAUT": "1629.99326",
+            "PRIX PLUS BAS": "1626.68131",
+            "PRIX DE CLÔTURE": "1629.34936",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-10",
+            "PRIX OUVERTURE": "1624.46933",
+            "PRIX PLUS HAUT": "1630.49617",
+            "PRIX PLUS BAS": "1623.34066",
+            "PRIX DE CLÔTURE": "1627.72252",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-09",
+            "PRIX OUVERTURE": "1621.08235",
+            "PRIX PLUS HAUT": "1624.92165",
+            "PRIX PLUS BAS": "1620.17951",
+            "PRIX DE CLÔTURE": "1624.41822",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-08",
+            "PRIX OUVERTURE": "1621.39839",
+            "PRIX PLUS HAUT": "1622.13784",
+            "PRIX PLUS BAS": "1620.74558",
+            "PRIX DE CLÔTURE": "1621.0649",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-07",
+            "PRIX OUVERTURE": "1621.89886",
+            "PRIX PLUS HAUT": "1623.53328",
+            "PRIX PLUS BAS": "1620.22937",
+            "PRIX DE CLÔTURE": "1621.39333",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-06",
+            "PRIX OUVERTURE": "1621.29843",
+            "PRIX PLUS HAUT": "1624.41789",
+            "PRIX PLUS BAS": "1617.8539",
+            "PRIX DE CLÔTURE": "1621.93803",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-05",
+            "PRIX OUVERTURE": "1621.38411",
+            "PRIX PLUS HAUT": "1622.55814",
+            "PRIX PLUS BAS": "1620.0413",
+            "PRIX DE CLÔTURE": "1621.32792",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-04",
+            "PRIX OUVERTURE": "1616.78264",
+            "PRIX PLUS HAUT": "1623.0218",
+            "PRIX PLUS BAS": "1616.21225",
+            "PRIX DE CLÔTURE": "1621.37736",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-03",
+            "PRIX OUVERTURE": "1616.82316",
+            "PRIX PLUS HAUT": "1621.34865",
+            "PRIX PLUS BAS": "1614.29503",
+            "PRIX DE CLÔTURE": "1616.88741",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-02",
+            "PRIX OUVERTURE": "1616.63899",
+            "PRIX PLUS HAUT": "1622.99421",
+            "PRIX PLUS BAS": "1612.67472",
+            "PRIX DE CLÔTURE": "1616.84123",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-12-01",
+            "PRIX OUVERTURE": "1609.8545",
+            "PRIX PLUS HAUT": "1621.88389",
+            "PRIX PLUS BAS": "1608.14998",
+            "PRIX DE CLÔTURE": "1616.75569",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-30",
+            "PRIX OUVERTURE": "1605.69902",
+            "PRIX PLUS HAUT": "1615.8783",
+            "PRIX PLUS BAS": "1589.57774",
+            "PRIX DE CLÔTURE": "1609.83658",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-29",
+            "PRIX OUVERTURE": "1604.02028",
+            "PRIX PLUS HAUT": "1607.54597",
+            "PRIX PLUS BAS": "1588.25657",
+            "PRIX DE CLÔTURE": "1605.80306",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-28",
+            "PRIX OUVERTURE": "1605.44235",
+            "PRIX PLUS HAUT": "1606.0316",
+            "PRIX PLUS BAS": "1592.8922",
+            "PRIX DE CLÔTURE": "1604.03731",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-27",
+            "PRIX OUVERTURE": "1601.12979",
+            "PRIX PLUS HAUT": "1606.63474",
+            "PRIX PLUS BAS": "1590.17607",
+            "PRIX DE CLÔTURE": "1605.52266",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-26",
+            "PRIX OUVERTURE": "1603.0812",
+            "PRIX PLUS HAUT": "1605.70977",
+            "PRIX PLUS BAS": "1598.25069",
+            "PRIX DE CLÔTURE": "1601.20457",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-25",
+            "PRIX OUVERTURE": "1592.38642",
+            "PRIX PLUS HAUT": "1613.61984",
+            "PRIX PLUS BAS": "1591.09587",
+            "PRIX DE CLÔTURE": "1603.17473",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-24",
+            "PRIX OUVERTURE": "1579.94368",
+            "PRIX PLUS HAUT": "1593.87407",
+            "PRIX PLUS BAS": "1568.35299",
+            "PRIX DE CLÔTURE": "1592.29276",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-23",
+            "PRIX OUVERTURE": "1571.50676",
+            "PRIX PLUS HAUT": "1584.24344",
+            "PRIX PLUS BAS": "1553.57342",
+            "PRIX DE CLÔTURE": "1579.97844",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-22",
+            "PRIX OUVERTURE": "1578.63279",
+            "PRIX PLUS HAUT": "1582.32966",
+            "PRIX PLUS BAS": "1567.89863",
+            "PRIX DE CLÔTURE": "1571.8974",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-21",
+            "PRIX OUVERTURE": "1579.74592",
+            "PRIX PLUS HAUT": "1580.67193",
+            "PRIX PLUS BAS": "1564.47407",
+            "PRIX DE CLÔTURE": "1578.64519",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-20",
+            "PRIX OUVERTURE": "1564.98998",
+            "PRIX PLUS HAUT": "1580.9069",
+            "PRIX PLUS BAS": "1562.29491",
+            "PRIX DE CLÔTURE": "1579.73431",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-19",
+            "PRIX OUVERTURE": "1558.94563",
+            "PRIX PLUS HAUT": "1565.31146",
+            "PRIX PLUS BAS": "1558.16827",
+            "PRIX DE CLÔTURE": "1565.03615",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-18",
+            "PRIX OUVERTURE": "1552.21497",
+            "PRIX PLUS HAUT": "1561.46627",
+            "PRIX PLUS BAS": "1549.11438",
+            "PRIX DE CLÔTURE": "1558.99276",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-17",
+            "PRIX OUVERTURE": "1549.81131",
+            "PRIX PLUS HAUT": "1553.20821",
+            "PRIX PLUS BAS": "1548.80673",
+            "PRIX DE CLÔTURE": "1552.24835",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-16",
+            "PRIX OUVERTURE": "1545.08108",
+            "PRIX PLUS HAUT": "1550.88071",
+            "PRIX PLUS BAS": "1543.13385",
+            "PRIX DE CLÔTURE": "1549.90463",
+            "VOLUME": "Volume inconnu"
+        },
+        {
+            "DATE": "2026-11-15",
+            "PRIX OUVERTURE": "1543.94534",
+            "PRIX PLUS HAUT": "1547.8513",
+            "PRIX PLUS BAS": "1543.62263",
+            "PRIX DE CLÔTURE": "1545.11616",
+            "VOLUME": "Volume inconnu"
+        }
+    ]
+}

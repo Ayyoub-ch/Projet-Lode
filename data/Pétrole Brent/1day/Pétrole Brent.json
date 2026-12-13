@@ -1,0 +1,253 @@
+{
+    "DONNEES GENERALES DE LA RESSOURCE": {
+        "SYMBOL": "BNO",
+        "INTERVALLE": "1day",
+        "DEVISE": "USD",
+        "FUSEAU HORAIRE DE LA BOURSE": "America/New_York",
+        "BOURSE": "NYSE",
+        "CODE MIC": "ARCX",
+        "TYPE": "ETF"
+    },
+    "VALEURS DE LA RESSOURCE": [
+        {
+            "DATE": "2026-12-11",
+            "PRIX OUVERTURE": "55.66000",
+            "PRIX PLUS HAUT": "55.88000",
+            "PRIX PLUS BAS": "54.85000",
+            "PRIX DE CLÔTURE": "55.45000",
+            "VOLUME": "1824000"
+        },
+        {
+            "DATE": "2026-12-10",
+            "PRIX OUVERTURE": "59.28000",
+            "PRIX PLUS HAUT": "59.49000",
+            "PRIX PLUS BAS": "58.55000",
+            "PRIX DE CLÔTURE": "58.76000",
+            "VOLUME": "659500"
+        },
+        {
+            "DATE": "2026-12-09",
+            "PRIX OUVERTURE": "59.52000",
+            "PRIX PLUS HAUT": "59.88000",
+            "PRIX PLUS BAS": "58.47000",
+            "PRIX DE CLÔTURE": "58.87000",
+            "VOLUME": "578000"
+        },
+        {
+            "DATE": "2026-12-08",
+            "PRIX OUVERTURE": "58.84000",
+            "PRIX PLUS HAUT": "59.48000",
+            "PRIX PLUS BAS": "58.55000",
+            "PRIX DE CLÔTURE": "59.42000",
+            "VOLUME": "474500"
+        },
+        {
+            "DATE": "2026-12-07",
+            "PRIX OUVERTURE": "60.38000",
+            "PRIX PLUS HAUT": "60.59000",
+            "PRIX PLUS BAS": "58.60000",
+            "PRIX DE CLÔTURE": "58.60000",
+            "VOLUME": "784900"
+        },
+        {
+            "DATE": "2026-12-04",
+            "PRIX OUVERTURE": "59.52000",
+            "PRIX PLUS HAUT": "60.11000",
+            "PRIX PLUS BAS": "58.93000",
+            "PRIX DE CLÔTURE": "60.029999",
+            "VOLUME": "725700"
+        },
+        {
+            "DATE": "2026-12-03",
+            "PRIX OUVERTURE": "61.070000",
+            "PRIX PLUS HAUT": "61.86000",
+            "PRIX PLUS BAS": "60.68000",
+            "PRIX DE CLÔTURE": "60.72000",
+            "VOLUME": "775200"
+        },
+        {
+            "DATE": "2026-12-02",
+            "PRIX OUVERTURE": "62.72000",
+            "PRIX PLUS HAUT": "63.080002",
+            "PRIX PLUS BAS": "61.96000",
+            "PRIX DE CLÔTURE": "62.64000",
+            "VOLUME": "692600"
+        },
+        {
+            "DATE": "2026-12-01",
+            "PRIX OUVERTURE": "61.34000",
+            "PRIX PLUS HAUT": "62.39000",
+            "PRIX PLUS BAS": "61.34000",
+            "PRIX DE CLÔTURE": "61.96000",
+            "VOLUME": "683500"
+        },
+        {
+            "DATE": "2026-11-30",
+            "PRIX OUVERTURE": "60.43000",
+            "PRIX PLUS HAUT": "60.43000",
+            "PRIX PLUS BAS": "59.14000",
+            "PRIX DE CLÔTURE": "59.41000",
+            "VOLUME": "462300"
+        },
+        {
+            "DATE": "2026-11-27",
+            "PRIX OUVERTURE": "59.77000",
+            "PRIX PLUS HAUT": "59.77000",
+            "PRIX PLUS BAS": "58.81000",
+            "PRIX DE CLÔTURE": "58.93000",
+            "VOLUME": "510600"
+        },
+        {
+            "DATE": "2026-11-25",
+            "PRIX OUVERTURE": "58.64000",
+            "PRIX PLUS HAUT": "59.40000",
+            "PRIX PLUS BAS": "58.47000",
+            "PRIX DE CLÔTURE": "59.40000",
+            "VOLUME": "861300"
+        },
+        {
+            "DATE": "2026-11-24",
+            "PRIX OUVERTURE": "57.58000",
+            "PRIX PLUS HAUT": "58.14000",
+            "PRIX PLUS BAS": "56.46000",
+            "PRIX DE CLÔTURE": "57.75",
+            "VOLUME": "1727200"
+        },
+        {
+            "DATE": "2026-11-23",
+            "PRIX OUVERTURE": "57.73000",
+            "PRIX PLUS HAUT": "57.76000",
+            "PRIX PLUS BAS": "56.38000",
+            "PRIX DE CLÔTURE": "56.66000",
+            "VOLUME": "1552400"
+        },
+        {
+            "DATE": "2026-11-20",
+            "PRIX OUVERTURE": "58.21000",
+            "PRIX PLUS HAUT": "59.13000",
+            "PRIX PLUS BAS": "57.55000",
+            "PRIX DE CLÔTURE": "59.020000",
+            "VOLUME": "1108000"
+        },
+        {
+            "DATE": "2026-11-19",
+            "PRIX OUVERTURE": "59.15000",
+            "PRIX PLUS HAUT": "59.37000",
+            "PRIX PLUS BAS": "58.40000",
+            "PRIX DE CLÔTURE": "58.84000",
+            "VOLUME": "853100"
+        },
+        {
+            "DATE": "2026-11-18",
+            "PRIX OUVERTURE": "58.97000",
+            "PRIX PLUS HAUT": "58.97000",
+            "PRIX PLUS BAS": "57.32000",
+            "PRIX DE CLÔTURE": "58.020000",
+            "VOLUME": "664000"
+        },
+        {
+            "DATE": "2026-11-17",
+            "PRIX OUVERTURE": "59.63000",
+            "PRIX PLUS HAUT": "59.68000",
+            "PRIX PLUS BAS": "58.72000",
+            "PRIX DE CLÔTURE": "58.96000",
+            "VOLUME": "919700"
+        },
+        {
+            "DATE": "2026-11-16",
+            "PRIX OUVERTURE": "59.60000",
+            "PRIX PLUS HAUT": "59.75",
+            "PRIX PLUS BAS": "58.60000",
+            "PRIX DE CLÔTURE": "58.66000",
+            "VOLUME": "935000"
+        },
+        {
+            "DATE": "2026-11-13",
+            "PRIX OUVERTURE": "61.5",
+            "PRIX PLUS HAUT": "61.68000",
+            "PRIX PLUS BAS": "60.70000",
+            "PRIX DE CLÔTURE": "61.060001",
+            "VOLUME": "875800"
+        },
+        {
+            "DATE": "2026-11-12",
+            "PRIX OUVERTURE": "59.34000",
+            "PRIX PLUS HAUT": "61.13000",
+            "PRIX PLUS BAS": "59.18000",
+            "PRIX DE CLÔTURE": "61.0099983",
+            "VOLUME": "1785100"
+        },
+        {
+            "DATE": "2026-11-11",
+            "PRIX OUVERTURE": "58.91000",
+            "PRIX PLUS HAUT": "60.15000",
+            "PRIX PLUS BAS": "58.53000",
+            "PRIX DE CLÔTURE": "58.75",
+            "VOLUME": "954400"
+        },
+        {
+            "DATE": "2026-11-10",
+            "PRIX OUVERTURE": "57.040001",
+            "PRIX PLUS HAUT": "58.54000",
+            "PRIX PLUS BAS": "56.87000",
+            "PRIX DE CLÔTURE": "58.36000",
+            "VOLUME": "1781300"
+        },
+        {
+            "DATE": "2026-11-09",
+            "PRIX OUVERTURE": "59.34000",
+            "PRIX PLUS HAUT": "60.40000",
+            "PRIX PLUS BAS": "57.55000",
+            "PRIX DE CLÔTURE": "58.93000",
+            "VOLUME": "3120800"
+        },
+        {
+            "DATE": "2026-11-06",
+            "PRIX OUVERTURE": "62.33000",
+            "PRIX PLUS HAUT": "62.64000",
+            "PRIX PLUS BAS": "61.47000",
+            "PRIX DE CLÔTURE": "62.22000",
+            "VOLUME": "1381100"
+        },
+        {
+            "DATE": "2026-11-05",
+            "PRIX OUVERTURE": "61.84000",
+            "PRIX PLUS HAUT": "62.70000",
+            "PRIX PLUS BAS": "60.80000",
+            "PRIX DE CLÔTURE": "62.53000",
+            "VOLUME": "2315300"
+        },
+        {
+            "DATE": "2026-11-04",
+            "PRIX OUVERTURE": "63.91000",
+            "PRIX PLUS HAUT": "64.42000",
+            "PRIX PLUS BAS": "59.30000",
+            "PRIX DE CLÔTURE": "60.40000",
+            "VOLUME": "4399500"
+        },
+        {
+            "DATE": "2026-11-03",
+            "PRIX OUVERTURE": "65.85000",
+            "PRIX PLUS HAUT": "66.31000",
+            "PRIX PLUS BAS": "65.31000",
+            "PRIX DE CLÔTURE": "66.11000",
+            "VOLUME": "1786100"
+        },
+        {
+            "DATE": "2026-11-02",
+            "PRIX OUVERTURE": "67.59000",
+            "PRIX PLUS HAUT": "67.66000",
+            "PRIX PLUS BAS": "65.53000",
+            "PRIX DE CLÔTURE": "65.95000",
+            "VOLUME": "5325200"
+        },
+        {
+            "DATE": "2026-10-30",
+            "PRIX OUVERTURE": "71.65000",
+            "PRIX PLUS HAUT": "72.5",
+            "PRIX PLUS BAS": "71.32000",
+            "PRIX DE CLÔTURE": "71.39000",
+            "VOLUME": "1776400"
+        }
+    ]
+}
