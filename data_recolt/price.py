@@ -20,53 +20,53 @@ DOSSIER_PRINCIPAL = "./data/Prix_commodities"
 commodities = {
     # --- 1. MÉTAUX PRÉCIEUX ---
     # Or (Gold)
-    "Or": {"symbol": "GLD", "country": "United States"},
-    # Argent (Silver)
-    "Argent": {"symbol": "SLV", "country": "United States"},
-    # Platine (Platinum)
-    "Platine": {"symbol": "PPLT", "country": "United States"},
-    # Palladium
-    "Palladium": {"symbol": "PALL", "country": "United States"},
+    # "Or": {"symbol": "GLD", "country": "United States"},
+    # # Argent (Silver)
+    # "Argent": {"symbol": "SLV", "country": "United States"},
+    # # Platine (Platinum)
+    # "Platine": {"symbol": "PPLT", "country": "United States"},
+    # # Palladium
+    # "Palladium": {"symbol": "PALL", "country": "United States"},
 
-    # --- 2. MÉTAUX INDUSTRIELS & LOURDS ---
-    # Cuivre (Copper)
-    "Cuivre": {"symbol": "CPER", "country": "United States"},
-    # Plomb : PB correspond à une banque; aucun symbole direct Basic confirmé.
-    "Plomb": {"symbol": "PB", "country": "United States"},
-    # Zinc
-    "Zinc": {"symbol": "DBB", "country": "United States"},
-    # Aluminium
-    "Aluminium": {"symbol": "DBB", "country": "United States"},
-    # ETF US de minières de nickel, pas le cours du nickel lui-même.
-    "Nickel": {"symbol": "NIKL", "country": "United States"},
-    # Étain (Tin)
-    "Étain": {"symbol": "XME", "country": "United States"},
-    # Minerai de fer (Iron Ore - Proxy Vale)
-    "Minerai de fer": {"symbol": "VALE", "country": "United States"},
-    # Lithium
-    "Lithium": {"symbol": "LIT", "country": "United States"},
-    # Cobalt & Métaux pour batteries
-    "Cobalt & métaux pour batteries": {"symbol": "BATT", "country": "United States"},
+    # # --- 2. MÉTAUX INDUSTRIELS & LOURDS ---
+    # # Cuivre (Copper)
+    # "Cuivre": {"symbol": "CPER", "country": "United States"},
+    # # Plomb : PB correspond à une banque; aucun symbole direct Basic confirmé.
+    # "Plomb": {"symbol": "PB", "country": "United States"},
+    # # Zinc
+    # "Zinc": {"symbol": "DBB", "country": "United States"},
+    # # Aluminium
+    # "Aluminium": {"symbol": "DBB", "country": "United States"},
+    # # ETF US de minières de nickel, pas le cours du nickel lui-même.
+    # "Nickel": {"symbol": "NIKL", "country": "United States"},
+    # # Étain (Tin)
+    # "Étain": {"symbol": "XME", "country": "United States"},
+    # # Minerai de fer (Iron Ore - Proxy Vale)
+    # "Minerai de fer": {"symbol": "VALE", "country": "United States"},
+    # # Lithium
+    # "Lithium": {"symbol": "LIT", "country": "United States"},
+    # # Cobalt & Métaux pour batteries
+    # "Cobalt & métaux pour batteries": {"symbol": "BATT", "country": "United States"},
 
-    # --- 3. ÉNERGIE ---
-    # Pétrole Brent (Brent Crude)
-    "Pétrole Brent": {"symbol": "BNO", "country": "United States"},
-    # Pétrole WTI (WTI Crude)
-    "Pétrole WTI": {"symbol": "USO", "country": "United States"},
-    # Gaz Naturel (Natural Gas)
-    "Gaz naturel": {"symbol": "UNG", "country": "United States"},
-    #Fioul domestique (Heating Oil)
-    "Fioul domestique": {"symbol": "DBO", "country": "United States"},
-    # Essence sans plomb (RBOB Gasoline)
-    "Essence sans plomb": {"symbol": "UGA", "country": "United States"},
-    # Charbon (Coal - Proxy Peabody Energy)
-    "Charbon": {"symbol": "BTU", "country": "United States"},
-    # Uranium
-    "Uranium": {"symbol": "URA", "country": "United States"},
+    # # --- 3. ÉNERGIE ---
+    # # Pétrole Brent (Brent Crude)
+    # "Pétrole Brent": {"symbol": "BNO", "country": "United States"},
+    # # Pétrole WTI (WTI Crude)
+    # "Pétrole WTI": {"symbol": "USO", "country": "United States"},
+    # # Gaz Naturel (Natural Gas)
+    # "Gaz naturel": {"symbol": "UNG", "country": "United States"},
+    # #Fioul domestique (Heating Oil)
+    # "Fioul domestique": {"symbol": "DBO", "country": "United States"},
+    # # Essence sans plomb (RBOB Gasoline)
+    # "Essence sans plomb": {"symbol": "UGA", "country": "United States"},
+    # # Charbon (Coal - Proxy Peabody Energy)
+    # "Charbon": {"symbol": "BTU", "country": "United States"},
+    # # Uranium
+    # "Uranium": {"symbol": "URA", "country": "United States"},
 
-    # --- 4. AGRICULTURE & SOFTS ---
-    # Blé (Wheat)
-    "Blé": {"symbol": "WEAT", "country": "United States"},
+    # # --- 4. AGRICULTURE & SOFTS ---
+    # # Blé (Wheat)
+    # "Blé": {"symbol": "WEAT", "country": "United States"},
     # Maïs (Corn)
     "Maïs": {"symbol": "CORN", "country": "United States"},
     # Soja (Soybeans)
