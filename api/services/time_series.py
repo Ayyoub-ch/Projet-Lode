@@ -4,110 +4,64 @@ from pathlib import Path
 from typing import Any
 
 # Le chemin est calculé depuis ce fichier, pas depuis le dossier de lancement d'Uvicorn.
-LEAGUES_FOLDER = (
+COMMODITY_FOLDER = (
     Path(__file__).resolve().parents[3]
     / "data"
-    / "e-sport"
-    / "leagues_data"
+    / "Series_temporelles"
 )
 
 
-def get_leagues_by_period(
-    videogame_name: str,
-    date1: date,
-    date2: date,
+def get_time_series_by_interval(
+    commodity: str,
+    interval: str,
 ) -> list[dict[str, Any]]:
-    """Renvoie les ligues du jeu dont la série est entièrement dans la période."""
-    game_folder = (LEAGUES_FOLDER / videogame_name).resolve()
+    """Renvoie les séries temporelles pour une ressource donnée dans un intervalle spécifique."""
+    commodity_folder = (COMMODITY_FOLDER / commodity / interval).resolve()
 
-    # Empêche qu'un nom de jeu reçu dans l'URL sorte du dossier des ligues.
+    # Empêche qu'un nom de jeu reçu dans l'URL sorte du dossier des ressources.
     try:
-        game_folder.relative_to(LEAGUES_FOLDER.resolve())
+        commodity_folder.relative_to(COMMODITY_FOLDER.resolve())
     except ValueError:
-        raise FileNotFoundError("Jeu introuvable")
+        raise FileNotFoundError("Interval introuvable")
 
-    if not game_folder.is_dir():
-        raise FileNotFoundError("Jeu introuvable")
+    if not commodity_folder.is_dir():
+        raise FileNotFoundError("Interval introuvable")
 
-    matching_leagues = []
+    matching_commodities = []
 
-    # Chaque ligue est stockée dans son propre dossier avec un fichier JSON.
-    for league_path in sorted(game_folder.glob("*/*.json")):
-        with league_path.open(encoding="utf-8") as file:
-            league_data = json.load(file)
+    # Chaque ressource est stockée dans son propre dossier avec un fichier JSON.
+    for commodity_path in sorted(commodity_folder.glob("*/*.json")):
+        with commodity_path.open(encoding="utf-8") as file:
+            commodity_data = json.load(file)
 
-        series_data = league_data["SERIE"]
-        series_start = date.fromisoformat(series_data["DATE DE DEBUT"])
-        series_end = date.fromisoformat(series_data["DATE DE FIN"])
+            matching_commodities.append(commodity_data)
 
-        # La série doit commencer après date1 et finir avant date2 (bornes incluses).
-        if date1 <= series_start and series_end <= date2:
-            matching_leagues.append(league_data)
-
-    return matching_leagues
+    return matching_commodities
 
 
-def get_leagues_by_date(
-    videogame_name: str,
-    date1: date
+
+def get_time_series_by_type(
+    commodity: str
 ) -> list[dict[str, Any]]:
-    """Renvoie les ligues du jeu dont la date de début de la série est entièrement dans la date."""
-    game_folder = (LEAGUES_FOLDER / videogame_name).resolve()
+    """Renvoie les séries temporelles pour une ressource donnée."""
+    commodity_folder = (COMMODITY_FOLDER / commodity).resolve()
 
-    # Empêche qu'un nom de jeu reçu dans l'URL sorte du dossier des ligues.
+    # Empêche qu'un nom de jeu reçu dans l'URL sorte du dossier des ressources.
     try:
-        game_folder.relative_to(LEAGUES_FOLDER.resolve())
+        commodity_folder.relative_to(COMMODITY_FOLDER.resolve())
     except ValueError:
-        raise FileNotFoundError("Jeu introuvable")
+        raise FileNotFoundError("Ressource introuvable")
 
-    if not game_folder.is_dir():
-        raise FileNotFoundError("Jeu introuvable")
+    if not commodity_folder.is_dir():
+        raise FileNotFoundError("Ressource introuvable")
 
-    matching_leagues = []
+    matching_commodities = []
 
-    # Chaque ligue est stockée dans son propre dossier avec un fichier JSON.
-    for league_path in sorted(game_folder.glob("*/*.json")):
-        with league_path.open(encoding="utf-8") as file:
-            league_data = json.load(file)
+    # Chaque ressource est stockée dans son propre dossier avec un fichier JSON.
+    for commodity_path in sorted(commodity_folder.glob("*/*.json")):
+        with commodity_path.open(encoding="utf-8") as file:
+            commodity_data = json.load(file)
 
-        series_data = league_data["SERIE"]
-        series_start = date.fromisoformat(series_data["DATE DE DEBUT"])
+            matching_commodities.append(commodity_data)
 
-        # La série doit commencer après date1 et finir avant date2 (bornes incluses).
-        if date1 == series_start:
-            matching_leagues.append(league_data)
-
-    return matching_leagues
-
-
-def get_leagues_by_now(
-    videogame_name: str
-) -> list[dict[str, Any]]:
-    """Renvoie les ligues du jeu dont la date de début de la série est entièrement dans la date."""
-    game_folder = (LEAGUES_FOLDER / videogame_name).resolve()
-
-    # Empêche qu'un nom de jeu reçu dans l'URL sorte du dossier des ligues.
-    try:
-        game_folder.relative_to(LEAGUES_FOLDER.resolve())
-    except ValueError:
-        raise FileNotFoundError("Jeu introuvable")
-
-    if not game_folder.is_dir():
-        raise FileNotFoundError("Jeu introuvable")
-
-    matching_leagues = []
-
-    # Chaque ligue est stockée dans son propre dossier avec un fichier JSON.
-    for league_path in sorted(game_folder.glob("*/*.json")):
-        with league_path.open(encoding="utf-8") as file:
-            league_data = json.load(file)
-
-        series_data = league_data["SERIE"]
-        series_start = date.fromisoformat(series_data["DATE DE DEBUT"])
-        series_end = date.fromisoformat(series_data["DATE DE FIN"])
-
-        # La série doit commencer après date1 et finir avant date2 (bornes incluses).
-        if series_start <= date.today() <= series_end:
-            matching_leagues.append(league_data)
-
-    return matching_leagues
+    return matching_commodities
