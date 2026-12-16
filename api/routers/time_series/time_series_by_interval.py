@@ -16,8 +16,8 @@ def download_time_series_by_interval(
     ):
     """Renvoie toutes les séries temporelles pour une ressource donnée en fonction de l'intervalle.
     \nCommodity : Sans Espace + Avec Majuscule pour chaque Mot en Francais
-    \nInterval : Sans Espace + Avec Majuscule pour chaque Mot
-    \nInterval : choix entre : 1day, 1week, 1month
+    \nInterval : - Sans Espace + Avec Majuscule pour chaque Mot
+    \nInterval : - choix entre : 1day, 1week, 1month
     
     
     """    

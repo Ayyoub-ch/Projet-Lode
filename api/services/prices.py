@@ -5,7 +5,7 @@ from typing import Any
 
 # Le chemin est calculé depuis ce fichier, pas depuis le dossier de lancement d'Uvicorn.
 COMMODITY_PRICES_FOLDER = (
-    Path(__file__).resolve().parents[3]
+    Path(__file__).resolve().parents[2]
     / "data"
     / "Prix_commodities"
 )
@@ -27,7 +27,7 @@ def get_prices_by_type(
 
     matching_commodities = []
 
-    for commodity_path in sorted(commodity_folder.glob("/*.json")):
+    for commodity_path in sorted(commodity_folder.glob("*.json")):
         with commodity_path.open(encoding="utf-8") as file:
             commodity_data = json.load(file)
 

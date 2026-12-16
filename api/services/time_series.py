@@ -5,7 +5,7 @@ from typing import Any
 
 # Le chemin est calculé depuis ce fichier, pas depuis le dossier de lancement d'Uvicorn.
 COMMODITY_FOLDER = (
-    Path(__file__).resolve().parents[3]
+    Path(__file__).resolve().parents[2]
     / "data"
     / "Series_temporelles"
 )
@@ -30,7 +30,7 @@ def get_time_series_by_interval(
     matching_commodities = []
 
     # Chaque ressource est stockée dans son propre dossier avec un fichier JSON.
-    for commodity_path in sorted(commodity_folder.glob("*/*.json")):
+    for commodity_path in sorted(commodity_folder.glob("*.json")):
         with commodity_path.open(encoding="utf-8") as file:
             commodity_data = json.load(file)
 
@@ -58,7 +58,7 @@ def get_time_series_by_type(
     matching_commodities = []
 
     # Chaque ressource est stockée dans son propre dossier avec un fichier JSON.
-    for commodity_path in sorted(commodity_folder.glob("*/*.json")):
+    for commodity_path in sorted(commodity_folder.glob("**/*.json")):
         with commodity_path.open(encoding="utf-8") as file:
             commodity_data = json.load(file)
 
