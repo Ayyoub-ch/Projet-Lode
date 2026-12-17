@@ -1,6 +1,78 @@
-
+# Streamlit App
 
 import streamlit as st
+import requests
+import json
+import pandas as pd
+import json
+import datetime
+import numpy as np
+import os
+# ========================================
+# Configuration
+# ========================================
+
+API_LODE = "http://127.0.0.1:8000"
+
+# ========================================
+# VERIFICATION DE LA CONNECTION À L'API 
+# ========================================
+def check_api_connection(api_url):
+    try:
+        response = requests.get(api_url)
+        response.raise_for_status()  # Vérifie si la requête a réussi (code 200)
+        return True, response.json()  # Retourne True et les données JSON
+    except requests.exceptions.RequestException as e:
+        return False, str(e)  # Retourne False et le message d'erreur
+
+# ========================================
+# APPEL DE L'API LODE
+# ========================================
+import traceback
+
+def fetch_data(endpoint, params=None):
+    if endpoint is None:
+        st.error("Appel avec None détecté ici :")
+        st.code("".join(traceback.format_stack()))
+        return None
+
+    url = f"{API_LODE.rstrip('/')}/{endpoint.lstrip('/')}"
+
+    try:
+        response = requests.get(url, params=params, timeout=30)
+
+        if response.status_code == 404:
+            return None  # On renvoie gentiment None, sans rien afficher à l'écran
+
+        response.raise_for_status()  # Vérifie si la requête a réussi (code 200)
+        return response.json()  # Retourne les données JSON
+
+    except requests.exceptions.RequestException as e:
+        st.error(f"Erreur lors de l'appel à l'API : {e}")
+        return None
+    
+# ========================================
+# NETTOYE LES DONNÉES POUR LES COLONNES "EQUIPES", "MEMBRES DE L'EQUIPE" ET "MATCHES"
+# ========================================
+def extract_name(val):
+  # 1. Si la cellule est un dictionnaire (ex: {'ID': 12617, 'NOM': '1.0mb', ...})
+  if isinstance(val, dict):
+    return val.get("NOM", str(val))
+
+  # 2. Si la cellule est une liste de dictionnaires
+  elif isinstance(val, list):
+    names = [
+        item.get("NOM", str(item)) if isinstance(item, dict) else str(item)
+        for item in val
+    ]
+    return ", ".join(names)
+
+  # 3. Si c'est du texte simple (ex: "Pas d'informations sur l'équipe") ou vide/NaN
+  return str(val)
+
+# ========================================
+# VARIABLES POUR API LODE
+# ========================================
 
 metaux_precieux = ["Or", "Argent", "Platine", "Palladium"]
 metaux_industriels = [
@@ -12,7 +84,7 @@ metaux_industriels = [
     "Étain",
     "Minerai de fer",
     "Lithium",
-    "Cobalt",
+    "Cobalt & métaux pour batteries",
 ]
 energie = [
     "Pétrole Brent",
@@ -27,28 +99,25 @@ agriculture_softs = [
     "Blé",
     "Maïs",
     "Soja",
-    "Riz",
     "Sucre",
     "Café",
     "Cacao",
     "Coton",
-    "Huile de palme",
+    "Riz & huile de palme",
 ]
 elevage_viande = [
-    "Bovins de boucherie",
-    "Bovins d'engraissement",
-    "Porcs charcutiers",
+    "Bovins de boucherie"
 ]
 autres_ressources = ["Lait", "Bois de charpente", "Crédits carbone"]
 monnaies_forex = [
-    "Euro / Dollar US",
-    "Livre sterling / Dollar US",
+    "Euro - Dollar US",
+    "Livre sterling - Dollar US",
     "Indice Dollar US",
-    "Dollar US / Dirham marocain",
-    "Dollar US / Dirham des Émirats",
-    "Dollar US / Peso mexicain",
-    "Dollar US / Peso argentin",
-    "Dollar US / Peso chilien",
+    "Dollar US - Dirham marocain",
+    "Dollar US - Dirham des Émirats",
+    "Dollar US - Peso mexicain",
+    "Dollar US - Peso argentin",
+    "Dollar US - Peso chilien",
 ]
 composants_informatiques = [
     "Indice global des semi-conducteurs",
@@ -76,3 +145,24 @@ router_choice = st.sidebar.radio(
     categories
 )
 
+intervals = ["1 jour", "1 semaine", "1 mois"]
+
+current_dir = os.path.dirname(os.path.abspath(__file__))
+logo_path = os.path.join(current_dir, "assets", "lode_logo2.svg")
+
+logo_col, title_col = st.columns([1, 8], vertical_alignment="center")
+with logo_col:
+    st.image(logo_path, width=72)
+with title_col:
+    st.title("Lode")
+    
+    
+# ========================================
+# Css
+# ========================================
+
+css_path = os.path.join(current_dir, "style.css")
+
+# Charge le CSS proprement
+with open(css_path, "r", encoding="utf-8") as f:
+    st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
