@@ -140,10 +140,6 @@ categories = [
     "Monnaies (Forex)",
     "Composants informatiques & semi-conducteurs",
 ]
-router_choice = st.sidebar.radio(
-    "Choisir une catégorie :",
-    categories
-)
 
 intervals = ["1 jour", "1 semaine", "1 mois"]
 
@@ -166,3 +162,30 @@ css_path = os.path.join(current_dir, "style.css")
 # Charge le CSS proprement
 with open(css_path, "r", encoding="utf-8") as f:
     st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+    
+    
+# ========================================
+# Sidebar - Navigation
+# ========================================
+
+st.sidebar.title("Navigation")
+
+# Vérification de la connexion de l'API
+is_connected_lode, api_response_lode = check_api_connection(API_LODE)    
+
+if is_connected_lode:
+    st.sidebar.success("API Lode Connectée")
+else:
+    st.sidebar.error(f"Erreur de connexion à l'API Lode : {api_response_lode}")
+    
+st.sidebar.markdown("---")
+
+router_choice = st.sidebar.radio(
+    "Choisir une catégorie :",
+    categories
+)
+
+# ========================================
+# Pages
+# ========================================
+
