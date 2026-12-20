@@ -189,3 +189,36 @@ router_choice = st.sidebar.radio(
 # Pages
 # ========================================
 
+if router_choice =="Accueil":
+    st.header("Bienvenue sur Lode")
+    
+    st.markdown("""
+    Cette interface permet d'intéragir avec les APIs Open Data pour récupérer des données en lien
+    avec le Sport. Cette version de l'interface se concentrera sur l'E-Sport
+    
+    ### Services disponibles
+    
+    | Service | Description | 
+    | ------- | ----------- | 
+    | **E-Sport** | Récupère les données de l'E-Sport |
+    
+    
+    ### Statut des APIs 
+    """)
+    
+    if is_connected_lode:
+        st.success("L'API Lode est en ligne et opérationnelle.")
+        st.json(api_response_lode)
+    else:
+        st.error("L'API Lode n'est pas accessible. Vérifiez qu'elle est bien lancée sur " + API_LODE)
+
+elif router_choice == "Métaux précieux":
+    st.header("Métaux précieux")
+    st.markdown("Cette section permet de visualiser les données relatives aux métaux précieux.")
+    
+    # Sélection du métal précieux
+    selected_metal = st.selectbox("Choisir un métal précieux :", metaux_precieux)
+    
+    # Appel à l'API pour récupérer les données du métal sélectionné
+    data = fetch_data(f"metaux_precieux/{selected_metal}")
+    
