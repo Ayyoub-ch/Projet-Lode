@@ -142,6 +142,108 @@ categories = [
     "Composants informatiques & semi-conducteurs",
 ]
 
+resources_by_category = {
+    "Métaux précieux": metaux_precieux,
+    "Métaux industriels & lourds": metaux_industriels,
+    "Énergie": energie,
+    "Agriculture & softs": agriculture_softs,
+    "Élevage & viande": elevage_viande,
+    "Autres ressources essentielles": autres_ressources,
+    "Monnaies (Forex)": monnaies_forex,
+    "Composants informatiques & semi-conducteurs": composants_informatiques,
+}
+resource_selector_labels = {
+    "Métaux précieux": "Choisir un métal précieux :",
+    "Métaux industriels & lourds": "Choisir un métal industriel :",
+    "Énergie": "Choisir une ressource énergétique :",
+    "Agriculture & softs": "Choisir un produit agricole :",
+    "Élevage & viande": "Choisir un produit d'élevage :",
+    "Autres ressources essentielles": "Choisir une ressource :",
+    "Monnaies (Forex)": "Choisir une paire ou un indice :",
+    "Composants informatiques & semi-conducteurs": "Choisir un composant :",
+}
+precious_metal_display_names = {
+    "Or": "l’Or",
+    "Argent": "l’Argent",
+    "Platine": "le Platine",
+    "Palladium": "le Palladium",
+}
+
+industrial_metal_display_names = {
+    "Cuivre": "le Cuivre",
+    "Plomb": "le Plomb",
+    "Zinc": "le Zinc",
+    "Aluminium": "l’Aluminium",
+    "Nickel": "le Nickel",
+    "Étain": "l’Étain",
+    "Minerai de fer": "le Minerai de fer",
+    "Lithium": "le Lithium",
+    "Cobalt & métaux pour batteries": "le Cobalt et les métaux pour batteries",
+}
+
+energy_display_names = {
+    "Pétrole Brent": "le Pétrole Brent",
+    "Pétrole WTI": "le Pétrole WTI",
+    "Gaz naturel": "le Gaz naturel",
+    "Fioul domestique": "le Fioul domestique",
+    "Essence sans plomb": "l’Essence sans plomb",
+    "Charbon": "le Charbon",
+    "Uranium": "l’Uranium",
+}
+
+agriculture_display_names = {
+    "Blé": "le Blé",
+    "Maïs": "le Maïs",
+    "Soja": "le Soja",
+    "Sucre": "le Sucre",
+    "Café": "le Café",
+    "Cacao": "le Cacao",
+    "Coton": "le Coton",
+    "Riz & huile de palme": "le Riz et l’huile de palme",
+}
+
+elevage_display_names = {
+    "Bovins de boucherie": "les Bovins de boucherie",
+}
+
+other_resources_display_names = {
+    "Lait": "le Lait",
+    "Bois de charpente": "le Bois de charpente",
+    "Crédits carbone": "les Crédits carbone",
+}
+
+forex_display_names = {
+    "Euro - Dollar US": "l’Euro face au Dollar US",
+    "Livre sterling - Dollar US": "la Livre sterling face au Dollar US",
+    "Indice Dollar US": "l’Indice Dollar US",
+    "Dollar US - Dirham marocain": "le Dollar US face au dirham marocain",
+    "Dollar US - Dirham des Émirats": "le Dollar US face au dirham des Émirats",
+    "Dollar US - Peso mexicain": "le Dollar US face au peso mexicain",
+    "Dollar US - Peso argentin": "le Dollar US face au peso argentin",
+    "Dollar US - Peso chilien": "le Dollar US face au peso chilien",
+}
+
+composants_display_names = {
+    "Indice global des semi-conducteurs": "l’Indice global des semi-conducteurs",
+    "Mémoire RAM & stockage Flash NAND": "la Mémoire RAM et le stockage Flash NAND",
+    "Processeurs CPU & GPU (AMD)": "les Processeurs CPU et GPU (AMD)",
+    "Processeurs CPU (Intel)": "les Processeurs CPU (Intel)",
+    "Cartes graphiques GPU & IA (Nvidia)": "les Cartes graphiques GPU et IA (Nvidia)",
+    "Fonderie & fabrication de puces (TSMC)": "la Fonderie et la fabrication de puces (TSMC)",
+    "Machines de gravure de puces (ASML)": "les Machines de gravure de puces (ASML)",
+}
+
+display_names_by_category = {
+    "Métaux précieux": precious_metal_display_names,
+    "Métaux industriels & lourds": industrial_metal_display_names,
+    "Énergie": energy_display_names,
+    "Agriculture & softs": agriculture_display_names,
+    "Élevage & viande": elevage_display_names,
+    "Autres ressources essentielles": other_resources_display_names,
+    "Monnaies (Forex)": forex_display_names,
+    "Composants informatiques & semi-conducteurs": composants_display_names,
+}
+
 intervals = ["1 jour", "1 semaine", "1 mois"]
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -195,17 +297,11 @@ if router_choice =="Accueil":
     
     st.markdown("""
     Cette interface permet d'intéragir avec les APIs Open Data pour récupérer des données en lien
-    avec le Sport. Cette version de l'interface se concentrera sur l'E-Sport
-    
-    ### Services disponibles
-    
-    | Service | Description | 
-    | ------- | ----------- | 
-    | **E-Sport** | Récupère les données de l'E-Sport |
+    avec le cours des ressources comme les produits agricoles, les métaux précieux, les métaux industriels, l'énergie, les monnaies et les composants informatiques.
     
     
     ### Statut des APIs 
-    """)
+    """) 
     
     if is_connected_lode:
         st.success("L'API Lode est en ligne et opérationnelle.")
@@ -214,28 +310,24 @@ if router_choice =="Accueil":
         st.error("L'API Lode n'est pas accessible. Vérifiez qu'elle est bien lancée sur " + API_LODE)
 
 # =============
-# Métaux précieux
+# Données des ressources
 # =============
-elif router_choice == "Métaux précieux":
-    st.header("Métaux précieux")
-    st.markdown("Cette section permet de visualiser les données relatives aux métaux précieux.")
-    
-    st.selectbox(
-        "Choisir un métal précieux :",
-        metaux_precieux,
-        key="selected_precious_metal",
+elif router_choice in resources_by_category:
+    st.header(router_choice)
+    st.markdown("Cette section permet de visualiser les données de la ressource sélectionnée.")
+
+    selected_resource = st.selectbox(
+        resource_selector_labels[router_choice],
+        resources_by_category[router_choice],
+        key=f"selected_resource_{router_choice}",
     )
-    noms_affichage = {
-    "Or": "l’Or",
-    "Argent": "l’Argent",
-    "Platine": "le Platine",
-    "Palladium": "le Palladium",
-}
-    
-    nom_affiche = noms_affichage[st.session_state.selected_precious_metal]
-    st.subheader(f"Données sur {nom_affiche}")
-    
-    endpoint = f"/time_series/{st.session_state.selected_precious_metal}/type"
+    display_name = display_names_by_category.get(router_choice, {}).get(
+        selected_resource,
+        selected_resource,
+    )
+    st.subheader(f"Données sur {display_name}")
+
+    endpoint = f"/time_series/{selected_resource}/type"
     api_data = fetch_data(endpoint)
     
     interval_labels = {
@@ -263,17 +355,27 @@ elif router_choice == "Métaux précieux":
         )
 
         if series is None:
-            st.warning(f"Aucune donnée disponible pour {nom_affiche} sur la période « {selected_interval_label} ».")
+            st.warning(
+                f"Aucune donnée disponible pour {selected_resource} "
+                f"sur la période « {selected_interval_label} »."
+            )
         else:
             metadata = series.get("DONNEES GENERALES DE LA RESSOURCE", {})
             values = series.get("VALEURS DE LA RESSOURCE", [])
+            currency = metadata.get("DEVISE", "—")
+            if currency == "Devise inconnue":
+                currency = metadata.get("SYMBOL", "—")
+            is_forex = router_choice == "Monnaies (Forex)"
+            current_price_label = "Taux actuel" if is_forex else "Prix actuel"
+            last_close_label = "Dernier taux" if is_forex else "Dernière clôture"
+            variation_label = "Variation du taux" if is_forex else "Variation"
 
             st.subheader("Informations générales sur la ressource")
             with st.container(border=True):
                 metadata_columns = st.columns(4)
                 metadata_columns[0].metric("Symbole", metadata.get("SYMBOL", "—"))
                 metadata_columns[1].metric("Bourse", metadata.get("BOURSE", "—"))
-                metadata_columns[2].metric("Devise", metadata.get("DEVISE", "—"))
+                metadata_columns[2].metric("Devise / paire", currency)
                 metadata_columns[3].metric("Type", metadata.get("TYPE", "—"))
                 st.caption(
                     f"Code MIC : {metadata.get('CODE MIC', '—')} · "
@@ -287,7 +389,6 @@ elif router_choice == "Métaux précieux":
                 "PRIX PLUS BAS",
                 "PRIX DE CLÔTURE",
                 "VOLUME",
-                "PRIX ACTUEL",
             }
             chart_data = pd.DataFrame(values)
             if required_columns.issubset(chart_data.columns):
@@ -299,13 +400,22 @@ elif router_choice == "Métaux précieux":
                         errors="coerce",
                     )
                 chart_data = chart_data.dropna(
-                    subset=["DATE", *numeric_columns]
+                    subset=[
+                        "DATE",
+                        "PRIX OUVERTURE",
+                        "PRIX PLUS HAUT",
+                        "PRIX PLUS BAS",
+                        "PRIX DE CLÔTURE",
+                    ]
                 ).sort_values("DATE")
 
                 if chart_data.empty:
-                    st.warning(f"Aucune valeur exploitable pour afficher le graphique pour {nom_affiche}.")
+                    st.warning(
+                        f"Aucune valeur exploitable pour afficher le graphique "
+                        f"pour {selected_resource}."
+                    )
                 else:
-                    currency = metadata.get("DEVISE", "")
+                    has_volume = chart_data["VOLUME"].notna().any()
                     first_close = chart_data["PRIX DE CLÔTURE"].iloc[0]
                     latest_close = chart_data["PRIX DE CLÔTURE"].iloc[-1]
                     price_change = latest_close - first_close
@@ -318,22 +428,60 @@ elif router_choice == "Métaux précieux":
                     low_index = chart_data["PRIX PLUS BAS"].idxmin()
 
                     st.subheader("Repères sur la période")
-                    metric_columns = st.columns(4)
-                    with metric_columns[0]:
+                    price_columns = st.columns(2)
+                    with price_columns[0]:
+                        endpoint2 = (
+                            f"/prices/{selected_resource}/type"
+                        )
+                        api_data2 = fetch_data(endpoint2)
+                        current_price = None
+                        if (
+                            isinstance(api_data2, list)
+                            and api_data2
+                            and isinstance(api_data2[0], dict)
+                        ):
+                            price_data = api_data2[0].get(
+                                "DONNEES GENERALES DE LA RESSOURCE",
+                                {},
+                            )
+                            if isinstance(price_data, dict):
+                                current_price = pd.to_numeric(
+                                    price_data.get("PRIX"),
+                                    errors="coerce",
+                                )
+
+                        if current_price is not None and pd.notna(current_price):
+                            st.metric(
+                                f"{current_price_label} ({currency})",
+                                f"{current_price:,.2f}",
+                                delta=(
+                                    f"{current_price - latest_close:+,.2f} {currency} "
+                                    "par rapport à la dernière clôture"
+                                ),
+                            )
+                        else:
+                            st.metric(
+                                f"{current_price_label} ({currency})",
+                                "Indisponible",
+                            )
+                            st.warning(
+                                f"Le prix actuel est indisponible pour {selected_resource}."
+                            )
+
+                    with price_columns[1]:
                         st.metric(
-                            f"Dernière clôture ({currency})",
+                            f"{last_close_label} ({currency})",
                             f"{latest_close:,.2f}",
-                            delta=(
-                                f"{price_change:+,.2f} {currency} · {variation}"
-                            ),
                         )
                         st.caption(
                             f"Au {chart_data['DATE'].iloc[-1]:%d/%m/%Y}"
                         )
-                    with metric_columns[1]:
-                        st.metric("Variation", variation)
+
+                    metric_columns = st.columns(3)
+                    with metric_columns[0]:
+                        st.metric(variation_label, variation)
                         st.caption("Entre le premier et le dernier cours")
-                    with metric_columns[2]:
+                    with metric_columns[1]:
                         st.metric(
                             f"Plus haut ({currency})",
                             f"{chart_data.loc[high_index, 'PRIX PLUS HAUT']:,.2f}",
@@ -341,7 +489,7 @@ elif router_choice == "Métaux précieux":
                         st.caption(
                             f"Le {chart_data.loc[high_index, 'DATE']:%d/%m/%Y}"
                         )
-                    with metric_columns[3]:
+                    with metric_columns[2]:
                         st.metric(
                             f"Plus bas ({currency})",
                             f"{chart_data.loc[low_index, 'PRIX PLUS BAS']:,.2f}",
@@ -350,7 +498,9 @@ elif router_choice == "Métaux précieux":
                             f"Le {chart_data.loc[low_index, 'DATE']:%d/%m/%Y}"
                         )
 
-                    st.subheader("Cours et volumes")
+                    st.subheader(
+                        "Cours et volumes" if has_volume else "Évolution du cours"
+                    )
                     st.caption(
                         f"{len(chart_data)} observations · du "
                         f"{chart_data['DATE'].iloc[0]:%d/%m/%Y} au "
@@ -388,8 +538,13 @@ elif router_choice == "Métaux précieux":
                             grid=False,
                         ),
                     )
+                    x_price = x_hidden if has_volume else x_dates
                     price_axis = alt.Axis(
-                        title=f"Prix ({currency})",
+                        title=(
+                            f"Taux ({currency})"
+                            if is_forex
+                            else f"Prix ({currency})"
+                        ),
                         format=",.2f",
                         grid=True,
                     )
@@ -429,16 +584,17 @@ elif router_choice == "Métaux précieux":
                             title="Clôture",
                             format=",.2f",
                         ),
-                        alt.Tooltip(
+                    ]
+                    if has_volume:
+                        tooltip.append(alt.Tooltip(
                             field="VOLUME",
                             type="quantitative",
                             title="Volume",
                             format=",.0f",
-                        ),
-                    ]
+                        ))
 
                     price_base = alt.Chart(chart_data).encode(
-                        x=x_hidden,
+                        x=x_price,
                         y=y_close,
                     )
                     price_area = price_base.mark_area(
@@ -456,7 +612,7 @@ elif router_choice == "Métaux précieux":
                         opacity=0.5,
                         strokeWidth=2,
                     ).encode(
-                        x=x_hidden,
+                        x=x_price,
                         y=alt.Y(
                             field="PRIX PLUS HAUT",
                             type="quantitative",
@@ -474,14 +630,14 @@ elif router_choice == "Métaux précieux":
                     selectors = (
                         alt.Chart(chart_data)
                         .mark_point(opacity=0)
-                        .encode(x=x_hidden)
+                        .encode(x=x_price)
                         .add_params(nearest_date)
                     )
                     cursor_line = (
                         alt.Chart(chart_data)
                         .mark_rule(color="#a1a1aa", strokeDash=[4, 4])
                         .encode(
-                            x=x_hidden,
+                            x=x_price,
                             opacity=alt.condition(
                                 nearest_date,
                                 alt.value(0.65),
@@ -512,37 +668,48 @@ elif router_choice == "Métaux précieux":
                         price_points,
                     ).properties(height=320)
 
-                    volume_chart = (
-                        alt.Chart(chart_data)
-                        .mark_bar(color="#8c7a45", opacity=0.75)
-                        .encode(
-                            x=x_dates,
-                            y=alt.Y(
-                                field="VOLUME",
-                                type="quantitative",
-                                title="Volume",
-                                axis=alt.Axis(format="~s", grid=True),
-                            ),
-                            tooltip=[
-                                alt.Tooltip(
-                                    "DATE:T",
-                                    title="Date",
-                                    format="%d/%m/%Y",
-                                ),
-                                alt.Tooltip(
+                    if has_volume:
+                        volume_chart = (
+                            alt.Chart(chart_data)
+                            .mark_bar(color="#8c7a45", opacity=0.75)
+                            .encode(
+                                x=x_dates,
+                                y=alt.Y(
                                     field="VOLUME",
                                     type="quantitative",
                                     title="Volume",
-                                    format=",.0f",
+                                    axis=alt.Axis(format="~s", grid=True),
                                 ),
-                            ],
+                                tooltip=[
+                                    alt.Tooltip(
+                                        "DATE:T",
+                                        title="Date",
+                                        format="%d/%m/%Y",
+                                    ),
+                                    alt.Tooltip(
+                                        field="VOLUME",
+                                        type="quantitative",
+                                        title="Volume",
+                                        format=",.0f",
+                                    ),
+                                ],
+                            )
+                            .properties(height=105)
                         )
-                        .properties(height=105)
-                    )
+                        chart = alt.vconcat(
+                            price_chart,
+                            volume_chart,
+                            spacing=4,
+                        ).resolve_scale(x="shared")
+                    else:
+                        st.info(
+                            "Le volume n'est pas communiqué pour cette ressource ; "
+                            "le graphique affiche le cours et les dates."
+                        )
+                        chart = price_chart
+
                     chart = (
-                        alt.vconcat(price_chart, volume_chart, spacing=4)
-                        .resolve_scale(x="shared")
-                        .configure(background="transparent")
+                        chart.configure(background="transparent")
                         .configure_view(strokeOpacity=0)
                         .configure_axis(
                             labelColor="#a1a1aa",
@@ -554,7 +721,10 @@ elif router_choice == "Métaux précieux":
                     )
                     st.altair_chart(chart, use_container_width=True)
             else:
-                st.warning("Les données de l'or ne contiennent pas les colonnes attendues.")
+                st.warning(
+                    f"Les données de {selected_resource} ne contiennent pas "
+                    "les colonnes attendues."
+                )
     else:
-        st.warning("Aucune donnée disponible pour l'Or.")
+        st.warning(f"Aucune donnée disponible pour {selected_resource}.")
     
