@@ -338,9 +338,6 @@ elif router_choice in resources_by_category:
     )
     st.subheader(f"Données sur {display_name}")
 
-    endpoint = f"/time_series/{selected_resource}/type"
-    api_data = fetch_data(endpoint)
-    
     interval_labels = {
         "1 jour": "1day",
         "1 semaine": "1week",
@@ -351,391 +348,401 @@ elif router_choice in resources_by_category:
         list(interval_labels),
     )
 
-    if isinstance(api_data, list) and api_data:
-        selected_interval = interval_labels[selected_interval_label]
-        series = next(
-            (
-                item
-                for item in api_data
-                if isinstance(item, dict)
-                and isinstance(item.get("DONNEES GENERALES DE LA RESSOURCE"), dict)
-                and item["DONNEES GENERALES DE LA RESSOURCE"].get("INTERVALLE")
-                == selected_interval
-            ),
-            None,
+    @st.fragment(run_every="60s")
+    def refresh_resource_data(selected_resource, router_choice, selected_interval_label):
+        endpoint = f"/time_series/{selected_resource}/type"
+        api_data = fetch_data(endpoint)
+        st.caption(
+            "Dernière vérification de l’API : "
+            f"{datetime.datetime.now().astimezone():%d/%m/%Y à %H:%M:%S}"
         )
 
-        if series is None:
-            st.warning(
-                f"Aucune donnée disponible pour {selected_resource} "
-                f"sur la période « {selected_interval_label} »."
+        if isinstance(api_data, list) and api_data:
+            selected_interval = interval_labels[selected_interval_label]
+            series = next(
+                (
+                    item
+                    for item in api_data
+                    if isinstance(item, dict)
+                    and isinstance(item.get("DONNEES GENERALES DE LA RESSOURCE"), dict)
+                    and item["DONNEES GENERALES DE LA RESSOURCE"].get("INTERVALLE")
+                    == selected_interval
+                ),
+                None,
             )
-        else:
-            metadata = series.get("DONNEES GENERALES DE LA RESSOURCE", {})
-            values = series.get("VALEURS DE LA RESSOURCE", [])
-            currency = metadata.get("DEVISE", "—")
-            if currency == "Devise inconnue":
-                currency = metadata.get("SYMBOL", "—")
-            is_forex = router_choice == "Monnaies (Forex)"
-            current_price_label = "Taux actuel" if is_forex else "Prix actuel"
-            last_close_label = "Dernier taux" if is_forex else "Dernière clôture"
-            variation_label = "Variation du taux" if is_forex else "Variation"
 
-            st.subheader("Informations générales sur la ressource")
-            with st.container(border=True):
-                metadata_columns = st.columns(4)
-                metadata_columns[0].metric("Symbole", metadata.get("SYMBOL", "—"))
-                metadata_columns[1].metric("Bourse", metadata.get("BOURSE", "—"))
-                metadata_columns[2].metric("Devise / paire", currency)
-                metadata_columns[3].metric("Type", metadata.get("TYPE", "—"))
-                st.caption(
-                    f"Code MIC : {metadata.get('CODE MIC', '—')} · "
-                    f"Fuseau horaire : {metadata.get('FUSEAU HORAIRE DE LA BOURSE', '—')}"
+            if series is None:
+                st.warning(
+                    f"Aucune donnée disponible pour {selected_resource} "
+                    f"sur la période « {selected_interval_label} »."
                 )
+            else:
+                metadata = series.get("DONNEES GENERALES DE LA RESSOURCE", {})
+                values = series.get("VALEURS DE LA RESSOURCE", [])
+                currency = metadata.get("DEVISE", "—")
+                if currency == "Devise inconnue":
+                    currency = metadata.get("SYMBOL", "—")
+                is_forex = router_choice == "Monnaies (Forex)"
+                current_price_label = "Taux actuel" if is_forex else "Prix actuel"
+                last_close_label = "Dernier taux" if is_forex else "Dernière clôture"
+                variation_label = "Variation du taux" if is_forex else "Variation"
 
-            required_columns = {
-                "DATE",
-                "PRIX OUVERTURE",
-                "PRIX PLUS HAUT",
-                "PRIX PLUS BAS",
-                "PRIX DE CLÔTURE",
-                "VOLUME",
-            }
-            chart_data = pd.DataFrame(values)
-            if required_columns.issubset(chart_data.columns):
-                chart_data["DATE"] = pd.to_datetime(chart_data["DATE"], errors="coerce")
-                numeric_columns = sorted(required_columns - {"DATE"})
-                for column in numeric_columns:
-                    chart_data[column] = pd.to_numeric(
-                        chart_data[column],
-                        errors="coerce",
+                st.subheader("Informations générales sur la ressource")
+                with st.container(border=True):
+                    metadata_columns = st.columns(4)
+                    metadata_columns[0].metric("Symbole", metadata.get("SYMBOL", "—"))
+                    metadata_columns[1].metric("Bourse", metadata.get("BOURSE", "—"))
+                    metadata_columns[2].metric("Devise / paire", currency)
+                    metadata_columns[3].metric("Type", metadata.get("TYPE", "—"))
+                    st.caption(
+                        f"Code MIC : {metadata.get('CODE MIC', '—')} · "
+                        f"Fuseau horaire : {metadata.get('FUSEAU HORAIRE DE LA BOURSE', '—')}"
                     )
-                chart_data = chart_data.dropna(
-                    subset=[
-                        "DATE",
-                        "PRIX OUVERTURE",
-                        "PRIX PLUS HAUT",
-                        "PRIX PLUS BAS",
-                        "PRIX DE CLÔTURE",
-                    ]
-                ).sort_values("DATE")
 
-                if chart_data.empty:
-                    st.warning(
-                        f"Aucune valeur exploitable pour afficher le graphique "
-                        f"pour {selected_resource}."
-                    )
-                else:
-                    has_volume = chart_data["VOLUME"].notna().any()
-                    first_close = chart_data["PRIX DE CLÔTURE"].iloc[0]
-                    latest_close = chart_data["PRIX DE CLÔTURE"].iloc[-1]
-                    price_change = latest_close - first_close
-                    variation = (
-                        f"{price_change / first_close:+.2%}"
-                        if first_close != 0
-                        else "Indisponible"
-                    )
-                    high_index = chart_data["PRIX PLUS HAUT"].idxmax()
-                    low_index = chart_data["PRIX PLUS BAS"].idxmin()
-
-                    st.subheader("Repères sur la période")
-                    price_columns = st.columns(2)
-                    with price_columns[0]:
-                        endpoint2 = (
-                            f"/prices/{selected_resource}/type"
+                required_columns = {
+                    "DATE",
+                    "PRIX OUVERTURE",
+                    "PRIX PLUS HAUT",
+                    "PRIX PLUS BAS",
+                    "PRIX DE CLÔTURE",
+                    "VOLUME",
+                }
+                chart_data = pd.DataFrame(values)
+                if required_columns.issubset(chart_data.columns):
+                    chart_data["DATE"] = pd.to_datetime(chart_data["DATE"], errors="coerce")
+                    numeric_columns = sorted(required_columns - {"DATE"})
+                    for column in numeric_columns:
+                        chart_data[column] = pd.to_numeric(
+                            chart_data[column],
+                            errors="coerce",
                         )
-                        api_data2 = fetch_data(endpoint2)
-                        current_price = None
-                        if (
-                            isinstance(api_data2, list)
-                            and api_data2
-                            and isinstance(api_data2[0], dict)
-                        ):
-                            price_data = api_data2[0].get(
-                                "DONNEES GENERALES DE LA RESSOURCE",
-                                {},
+                    chart_data = chart_data.dropna(
+                        subset=[
+                            "DATE",
+                            "PRIX OUVERTURE",
+                            "PRIX PLUS HAUT",
+                            "PRIX PLUS BAS",
+                            "PRIX DE CLÔTURE",
+                        ]
+                    ).sort_values("DATE")
+
+                    if chart_data.empty:
+                        st.warning(
+                            f"Aucune valeur exploitable pour afficher le graphique "
+                            f"pour {selected_resource}."
+                        )
+                    else:
+                        has_volume = chart_data["VOLUME"].notna().any()
+                        first_close = chart_data["PRIX DE CLÔTURE"].iloc[0]
+                        latest_close = chart_data["PRIX DE CLÔTURE"].iloc[-1]
+                        price_change = latest_close - first_close
+                        variation = (
+                            f"{price_change / first_close:+.2%}"
+                            if first_close != 0
+                            else "Indisponible"
+                        )
+                        high_index = chart_data["PRIX PLUS HAUT"].idxmax()
+                        low_index = chart_data["PRIX PLUS BAS"].idxmin()
+
+                        st.subheader("Repères sur la période")
+                        price_columns = st.columns(2)
+                        with price_columns[0]:
+                            endpoint2 = (
+                                f"/prices/{selected_resource}/type"
                             )
-                            if isinstance(price_data, dict):
-                                current_price = pd.to_numeric(
-                                    price_data.get("PRIX"),
-                                    errors="coerce",
+                            api_data2 = fetch_data(endpoint2)
+                            current_price = None
+                            if (
+                                isinstance(api_data2, list)
+                                and api_data2
+                                and isinstance(api_data2[0], dict)
+                            ):
+                                price_data = api_data2[0].get(
+                                    "DONNEES GENERALES DE LA RESSOURCE",
+                                    {},
+                                )
+                                if isinstance(price_data, dict):
+                                    current_price = pd.to_numeric(
+                                        price_data.get("PRIX"),
+                                        errors="coerce",
+                                    )
+
+                            if current_price is not None and pd.notna(current_price):
+                                st.metric(
+                                    f"{current_price_label} ({currency})",
+                                    f"{current_price:,.2f}",
+                                    delta=(
+                                        f"{current_price - latest_close:+,.2f} {currency} "
+                                        "par rapport à la dernière clôture"
+                                    ),
+                                )
+                            else:
+                                st.metric(
+                                    f"{current_price_label} ({currency})",
+                                    "Indisponible",
+                                )
+                                st.warning(
+                                    f"Le prix actuel est indisponible pour {selected_resource}."
                                 )
 
-                        if current_price is not None and pd.notna(current_price):
+                        with price_columns[1]:
                             st.metric(
-                                f"{current_price_label} ({currency})",
-                                f"{current_price:,.2f}",
-                                delta=(
-                                    f"{current_price - latest_close:+,.2f} {currency} "
-                                    "par rapport à la dernière clôture"
-                                ),
+                                f"{last_close_label} ({currency})",
+                                f"{latest_close:,.2f}",
                             )
-                        else:
+                            st.caption(
+                                f"Au {chart_data['DATE'].iloc[-1]:%d/%m/%Y}"
+                            )
+
+                        metric_columns = st.columns(3)
+                        with metric_columns[0]:
+                            st.metric(variation_label, variation)
+                            st.caption("Entre le premier et le dernier cours")
+                        with metric_columns[1]:
                             st.metric(
-                                f"{current_price_label} ({currency})",
-                                "Indisponible",
+                                f"Plus haut ({currency})",
+                                f"{chart_data.loc[high_index, 'PRIX PLUS HAUT']:,.2f}",
                             )
-                            st.warning(
-                                f"Le prix actuel est indisponible pour {selected_resource}."
+                            st.caption(
+                                f"Le {chart_data.loc[high_index, 'DATE']:%d/%m/%Y}"
+                            )
+                        with metric_columns[2]:
+                            st.metric(
+                                f"Plus bas ({currency})",
+                                f"{chart_data.loc[low_index, 'PRIX PLUS BAS']:,.2f}",
+                            )
+                            st.caption(
+                                f"Le {chart_data.loc[low_index, 'DATE']:%d/%m/%Y}"
                             )
 
-                    with price_columns[1]:
-                        st.metric(
-                            f"{last_close_label} ({currency})",
-                            f"{latest_close:,.2f}",
+                        st.subheader(
+                            "Cours et volumes" if has_volume else "Évolution du cours"
                         )
                         st.caption(
-                            f"Au {chart_data['DATE'].iloc[-1]:%d/%m/%Y}"
+                            f"{len(chart_data)} observations · du "
+                            f"{chart_data['DATE'].iloc[0]:%d/%m/%Y} au "
+                            f"{chart_data['DATE'].iloc[-1]:%d/%m/%Y}"
                         )
 
-                    metric_columns = st.columns(3)
-                    with metric_columns[0]:
-                        st.metric(variation_label, variation)
-                        st.caption("Entre le premier et le dernier cours")
-                    with metric_columns[1]:
-                        st.metric(
-                            f"Plus haut ({currency})",
-                            f"{chart_data.loc[high_index, 'PRIX PLUS HAUT']:,.2f}",
-                        )
-                        st.caption(
-                            f"Le {chart_data.loc[high_index, 'DATE']:%d/%m/%Y}"
-                        )
-                    with metric_columns[2]:
-                        st.metric(
-                            f"Plus bas ({currency})",
-                            f"{chart_data.loc[low_index, 'PRIX PLUS BAS']:,.2f}",
-                        )
-                        st.caption(
-                            f"Le {chart_data.loc[low_index, 'DATE']:%d/%m/%Y}"
-                        )
-
-                    st.subheader(
-                        "Cours et volumes" if has_volume else "Évolution du cours"
-                    )
-                    st.caption(
-                        f"{len(chart_data)} observations · du "
-                        f"{chart_data['DATE'].iloc[0]:%d/%m/%Y} au "
-                        f"{chart_data['DATE'].iloc[-1]:%d/%m/%Y}"
-                    )
-
-                    price_min = chart_data["PRIX PLUS BAS"].min()
-                    price_max = chart_data["PRIX PLUS HAUT"].max()
-                    price_padding = (price_max - price_min) * 0.08
-                    if price_padding == 0:
-                        price_padding = max(abs(price_max) * 0.05, 1)
-                    y_domain = [
-                        price_min - price_padding,
-                        price_max + price_padding,
-                    ]
-                    x_hidden = alt.X(
-                        "DATE:T",
-                        title=None,
-                        axis=alt.Axis(
-                            labels=False,
-                            ticks=False,
-                            domain=False,
-                            grid=False,
+                        price_min = chart_data["PRIX PLUS BAS"].min()
+                        price_max = chart_data["PRIX PLUS HAUT"].max()
+                        price_padding = (price_max - price_min) * 0.08
+                        if price_padding == 0:
+                            price_padding = max(abs(price_max) * 0.05, 1)
+                        y_domain = [
+                            price_min - price_padding,
+                            price_max + price_padding,
+                        ]
+                        x_hidden = alt.X(
+                            "DATE:T",
                             title=None,
-                        ),
-                    )
-                    x_dates = alt.X(
-                        "DATE:T",
-                        title="Date",
-                        axis=alt.Axis(
-                            format="%d/%m/%Y",
-                            labelAngle=-35,
-                            labelOverlap=True,
-                            tickCount=7,
-                            grid=False,
-                        ),
-                    )
-                    x_price = x_hidden if has_volume else x_dates
-                    price_axis = alt.Axis(
-                        title=(
-                            f"Taux ({currency})"
-                            if is_forex
-                            else f"Prix ({currency})"
-                        ),
-                        format=",.2f",
-                        grid=True,
-                    )
-                    y_close = alt.Y(
-                        field="PRIX DE CLÔTURE",
-                        type="quantitative",
-                        scale=alt.Scale(domain=y_domain, nice=False),
-                        axis=price_axis,
-                    )
-                    tooltip = [
-                        alt.Tooltip(
+                            axis=alt.Axis(
+                                labels=False,
+                                ticks=False,
+                                domain=False,
+                                grid=False,
+                                title=None,
+                            ),
+                        )
+                        x_dates = alt.X(
                             "DATE:T",
                             title="Date",
-                            format="%d/%m/%Y",
-                        ),
-                        alt.Tooltip(
-                            field="PRIX OUVERTURE",
-                            type="quantitative",
-                            title="Ouverture",
+                            axis=alt.Axis(
+                                format="%d/%m/%Y",
+                                labelAngle=-35,
+                                labelOverlap=True,
+                                tickCount=7,
+                                grid=False,
+                            ),
+                        )
+                        x_price = x_hidden if has_volume else x_dates
+                        price_axis = alt.Axis(
+                            title=(
+                                f"Taux ({currency})"
+                                if is_forex
+                                else f"Prix ({currency})"
+                            ),
                             format=",.2f",
-                        ),
-                        alt.Tooltip(
-                            field="PRIX PLUS HAUT",
-                            type="quantitative",
-                            title="Plus haut",
-                            format=",.2f",
-                        ),
-                        alt.Tooltip(
-                            field="PRIX PLUS BAS",
-                            type="quantitative",
-                            title="Plus bas",
-                            format=",.2f",
-                        ),
-                        alt.Tooltip(
+                            grid=True,
+                        )
+                        y_close = alt.Y(
                             field="PRIX DE CLÔTURE",
-                            type="quantitative",
-                            title="Clôture",
-                            format=",.2f",
-                        ),
-                    ]
-                    if has_volume:
-                        tooltip.append(alt.Tooltip(
-                            field="VOLUME",
-                            type="quantitative",
-                            title="Volume",
-                            format=",.0f",
-                        ))
-
-                    price_base = alt.Chart(chart_data).encode(
-                        x=x_price,
-                        y=y_close,
-                    )
-                    price_area = price_base.mark_area(
-                        color="#d4af37",
-                        opacity=0.13,
-                        clip=True,
-                    ).encode(y2=alt.datum(y_domain[0]))
-                    price_line = price_base.mark_line(
-                        color="#e4c75a",
-                        interpolate="monotone",
-                        strokeWidth=3,
-                    ).encode(tooltip=tooltip)
-                    daily_range = alt.Chart(chart_data).mark_rule(
-                        color="#e4c75a",
-                        opacity=0.5,
-                        strokeWidth=2,
-                    ).encode(
-                        x=x_price,
-                        y=alt.Y(
-                            field="PRIX PLUS HAUT",
                             type="quantitative",
                             scale=alt.Scale(domain=y_domain, nice=False),
                             axis=price_axis,
-                        ),
-                        y2=alt.Y2(field="PRIX PLUS BAS"),
-                    )
-                    nearest_date = alt.selection_point(
-                        nearest=True,
-                        on="pointerover",
-                        fields=["DATE"],
-                        empty=False,
-                    )
-                    selectors = (
-                        alt.Chart(chart_data)
-                        .mark_point(opacity=0)
-                        .encode(x=x_price)
-                        .add_params(nearest_date)
-                    )
-                    cursor_line = (
-                        alt.Chart(chart_data)
-                        .mark_rule(color="#a1a1aa", strokeDash=[4, 4])
-                        .encode(
+                        )
+                        tooltip = [
+                            alt.Tooltip(
+                                "DATE:T",
+                                title="Date",
+                                format="%d/%m/%Y",
+                            ),
+                            alt.Tooltip(
+                                field="PRIX OUVERTURE",
+                                type="quantitative",
+                                title="Ouverture",
+                                format=",.2f",
+                            ),
+                            alt.Tooltip(
+                                field="PRIX PLUS HAUT",
+                                type="quantitative",
+                                title="Plus haut",
+                                format=",.2f",
+                            ),
+                            alt.Tooltip(
+                                field="PRIX PLUS BAS",
+                                type="quantitative",
+                                title="Plus bas",
+                                format=",.2f",
+                            ),
+                            alt.Tooltip(
+                                field="PRIX DE CLÔTURE",
+                                type="quantitative",
+                                title="Clôture",
+                                format=",.2f",
+                            ),
+                        ]
+                        if has_volume:
+                            tooltip.append(alt.Tooltip(
+                                field="VOLUME",
+                                type="quantitative",
+                                title="Volume",
+                                format=",.0f",
+                            ))
+
+                        price_base = alt.Chart(chart_data).encode(
                             x=x_price,
+                            y=y_close,
+                        )
+                        price_area = price_base.mark_area(
+                            color="#d4af37",
+                            opacity=0.13,
+                            clip=True,
+                        ).encode(y2=alt.datum(y_domain[0]))
+                        price_line = price_base.mark_line(
+                            color="#e4c75a",
+                            interpolate="monotone",
+                            strokeWidth=3,
+                        ).encode(tooltip=tooltip)
+                        daily_range = alt.Chart(chart_data).mark_rule(
+                            color="#e4c75a",
+                            opacity=0.5,
+                            strokeWidth=2,
+                        ).encode(
+                            x=x_price,
+                            y=alt.Y(
+                                field="PRIX PLUS HAUT",
+                                type="quantitative",
+                                scale=alt.Scale(domain=y_domain, nice=False),
+                                axis=price_axis,
+                            ),
+                            y2=alt.Y2(field="PRIX PLUS BAS"),
+                        )
+                        nearest_date = alt.selection_point(
+                            nearest=True,
+                            on="pointerover",
+                            fields=["DATE"],
+                            empty=False,
+                        )
+                        selectors = (
+                            alt.Chart(chart_data)
+                            .mark_point(opacity=0)
+                            .encode(x=x_price)
+                            .add_params(nearest_date)
+                        )
+                        cursor_line = (
+                            alt.Chart(chart_data)
+                            .mark_rule(color="#a1a1aa", strokeDash=[4, 4])
+                            .encode(
+                                x=x_price,
+                                opacity=alt.condition(
+                                    nearest_date,
+                                    alt.value(0.65),
+                                    alt.value(0),
+                                ),
+                            )
+                        )
+                        price_points = price_base.mark_point(
+                            filled=True,
+                            fill="#111111",
+                            stroke="#e4c75a",
+                            strokeWidth=2,
+                            size=70,
+                        ).encode(
                             opacity=alt.condition(
                                 nearest_date,
-                                alt.value(0.65),
+                                alt.value(1),
                                 alt.value(0),
                             ),
+                            tooltip=tooltip,
                         )
-                    )
-                    price_points = price_base.mark_point(
-                        filled=True,
-                        fill="#111111",
-                        stroke="#e4c75a",
-                        strokeWidth=2,
-                        size=70,
-                    ).encode(
-                        opacity=alt.condition(
-                            nearest_date,
-                            alt.value(1),
-                            alt.value(0),
-                        ),
-                        tooltip=tooltip,
-                    )
-                    price_chart = alt.layer(
-                        price_area,
-                        daily_range,
-                        price_line,
-                        selectors,
-                        cursor_line,
-                        price_points,
-                    ).properties(height=320)
+                        price_chart = alt.layer(
+                            price_area,
+                            daily_range,
+                            price_line,
+                            selectors,
+                            cursor_line,
+                            price_points,
+                        ).properties(height=320)
 
-                    if has_volume:
-                        volume_chart = (
-                            alt.Chart(chart_data)
-                            .mark_bar(color="#8c7a45", opacity=0.75)
-                            .encode(
-                                x=x_dates,
-                                y=alt.Y(
-                                    field="VOLUME",
-                                    type="quantitative",
-                                    title="Volume",
-                                    axis=alt.Axis(format="~s", grid=True),
-                                ),
-                                tooltip=[
-                                    alt.Tooltip(
-                                        "DATE:T",
-                                        title="Date",
-                                        format="%d/%m/%Y",
-                                    ),
-                                    alt.Tooltip(
+                        if has_volume:
+                            volume_chart = (
+                                alt.Chart(chart_data)
+                                .mark_bar(color="#8c7a45", opacity=0.75)
+                                .encode(
+                                    x=x_dates,
+                                    y=alt.Y(
                                         field="VOLUME",
                                         type="quantitative",
                                         title="Volume",
-                                        format=",.0f",
+                                        axis=alt.Axis(format="~s", grid=True),
                                     ),
-                                ],
+                                    tooltip=[
+                                        alt.Tooltip(
+                                            "DATE:T",
+                                            title="Date",
+                                            format="%d/%m/%Y",
+                                        ),
+                                        alt.Tooltip(
+                                            field="VOLUME",
+                                            type="quantitative",
+                                            title="Volume",
+                                            format=",.0f",
+                                        ),
+                                    ],
+                                )
+                                .properties(height=105)
                             )
-                            .properties(height=105)
-                        )
-                        chart = alt.vconcat(
-                            price_chart,
-                            volume_chart,
-                            spacing=4,
-                        ).resolve_scale(x="shared")
-                    else:
-                        st.info(
-                            "Le volume n'est pas communiqué pour cette ressource ; "
-                            "le graphique affiche le cours et les dates."
-                        )
-                        chart = price_chart
+                            chart = alt.vconcat(
+                                price_chart,
+                                volume_chart,
+                                spacing=4,
+                            ).resolve_scale(x="shared")
+                        else:
+                            st.info(
+                                "Le volume n'est pas communiqué pour cette ressource ; "
+                                "le graphique affiche le cours et les dates."
+                            )
+                            chart = price_chart
 
-                    chart = (
-                        chart.configure(background="transparent")
-                        .configure_view(strokeOpacity=0)
-                        .configure_axis(
-                            labelColor="#a1a1aa",
-                            titleColor="#e5e7eb",
-                            gridColor="#302b20",
-                            domainColor="#5a5139",
-                            tickColor="#5a5139",
+                        chart = (
+                            chart.configure(background="transparent")
+                            .configure_view(strokeOpacity=0)
+                            .configure_axis(
+                                labelColor="#a1a1aa",
+                                titleColor="#e5e7eb",
+                                gridColor="#302b20",
+                                domainColor="#5a5139",
+                                tickColor="#5a5139",
+                            )
                         )
+                        st.altair_chart(chart, use_container_width=True)
+                else:
+                    st.warning(
+                        f"Les données de {selected_resource} ne contiennent pas "
+                        "les colonnes attendues."
                     )
-                    st.altair_chart(chart, use_container_width=True)
-            else:
-                st.warning(
-                    f"Les données de {selected_resource} ne contiennent pas "
-                    "les colonnes attendues."
-                )
-    else:
-        st.warning(f"Aucune donnée disponible pour {selected_resource}.")
+        else:
+            st.warning(f"Aucune donnée disponible pour {selected_resource}.")
+    refresh_resource_data(selected_resource, router_choice, selected_interval_label)
     
