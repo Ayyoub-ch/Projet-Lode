@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Logo Lode">
+  <rect width="72" height="72" rx="16" fill="#090909"/>
+  <rect x="1" y="1" width="70" height="70" rx="15" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <path d="M18 15V53H52" fill="none" stroke="#D4AF37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 42L36 33L42 38L55 24" fill="none" stroke="#F7E6A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="55" cy="24" r="3" fill="#D4AF37"/>
+</svg>

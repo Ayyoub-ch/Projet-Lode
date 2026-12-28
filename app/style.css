@@ -1,0 +1,86 @@
+/* Cette page contient les styles CSS. */
+
+
+/* ==========================================================================
+   STYLE CSS - APPLICATION OPEN DATA FINANCE (NOIR ET OR)
+   - Fond global : Noir profond avec halos subtils.
+   - Accents : Or mat pour les actions et les contours.
+   ========================================================================== */
+
+/* 1. Fond global de l'application Streamlit */
+.stApp {
+    background: radial-gradient(circle at 50% 25%, #171717 0%, #090909 55%, #050505 100%);
+    color: #f1f5f9;
+}
+
+/* Style des boutons (st.button et st.download_button) */
+.stButton > button, .stDownloadButton > button {
+    background: linear-gradient(135deg, #d4af37 0%, #b8902f 100%);
+    color: #090909;
+    border: 1px solid #e4c75a;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.18);
+    transition: all 0.3s ease;
+}
+
+/* Effet au survol des boutons */
+.stButton > button:hover, .stDownloadButton > button:hover {
+    background: linear-gradient(135deg, #efd36f 0%, #d4af37 100%);
+    border-color: #f7e6a6;
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.32);
+    color: #050505;
+}
+
+/* Masquer les éléments natifs superflus */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+
+/* 2. Harmonisation de tous les textes et titres en blanc cassé */
+h1, h2, h3, h4, h5, h6, p, span, label {
+    color: #f1f5f9 !important;
+}
+
+/* 3. Suppression totale des encadrés et boîtes rigides disgracieuses */
+div.stExpander, 
+div[data-testid="stVerticalBlock"] > div > div.stMarkdown,
+div[data-testid="stMetric"] {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0px;
+}
+
+/* 4. Tableaux de données (st.dataframe) : fond unifié semi-transparent */
+div[data-testid="stDataFrame"] {
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 8px;
+    background-color: rgba(9, 9, 9, 0.72);
+}
+
+/* 5. Blocs de code et JSON : intégrés proprement dans l'ambiance sombre */
+pre, code, div[data-testid="stCodeBlock"] {
+    background-color: rgba(9, 9, 9, 0.72) !important;
+    border: 1px solid rgba(212, 175, 55, 0.18) !important;
+    border-radius: 8px !important;
+    color: #f1f5f9 !important;
+}
+
+/* Le JSON doit laisser apparaître le fond global de l'application. */
+div[data-testid="stJson"],
+div[data-testid="stJson"] .react-json-view {
+    background-color: transparent !important;
+}
+
+div[data-testid="stJson"] pre,
+div[data-testid="stJson"] code {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+/* 6. Panneau latéral (Sidebar) harmonisé */
+section[data-testid="stSidebar"] {
+    background-color: #080808;
+    border-right: 1px solid rgba(212, 175, 55, 0.16);
+}

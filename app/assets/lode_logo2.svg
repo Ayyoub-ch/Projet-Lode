@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Logo Lode, lingot d'or">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1A8"/>
+      <stop offset="0.48" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#9B7020"/>
+    </linearGradient>
+    <linearGradient id="goldSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#8C641C"/>
+    </linearGradient>
+  </defs>
+  <rect width="72" height="72" rx="16" fill="#090909"/>
+  <rect x="1" y="1" width="70" height="70" rx="15" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <path d="M17 29L25 20H48L57 29L52 51H21L15 34Z" fill="url(#goldSide)" stroke="#F7E6A6" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M17 29L25 20H48L57 29L36 36Z" fill="url(#gold)" stroke="#FFF1A8" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M17 29L36 36V51H21L15 34Z" fill="#C49A2E" opacity="0.85"/>
+  <path d="M36 36L57 29L52 51H36Z" fill="#A87921" opacity="0.75"/>
+  <path d="M27 29H45" stroke="#FFF1A8" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M33 42H39M36 39V45" stroke="#FFF1A8" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M53 15V21M50 18H56" stroke="#F7E6A6" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

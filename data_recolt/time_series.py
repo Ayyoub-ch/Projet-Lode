@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 # Dossier principal
-DOSSIER_PRINCIPAL = "./data/"
+DOSSIER_PRINCIPAL = "./data/Series_temporelles"
 
 commodities = {
     # --- 1. MÉTAUX PRÉCIEUX ---
@@ -130,7 +130,7 @@ commodities = {
 
 intervals = ["1day", "1week", "1month"]
 DELAI_ENTRE_REQUETES = 8  # L'offre Basic est limitée à 8 crédits par minute.
-api_key = os.environ["TWELVE_DATA_API_KEY"]
+api_key = "2743fa5eded04bc8813635dff566d298"
 # ================================
 # URL DE L'API JSON
 # ================================
