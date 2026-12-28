@@ -13,7 +13,7 @@ import os
 # Configuration
 # ========================================
 
-API_LODE = "http://127.0.0.1:8080"
+API_LODE = "https://api-lode.onrender.com"
 
 # ========================================
 # VERIFICATION DE LA CONNECTION À L'API 
