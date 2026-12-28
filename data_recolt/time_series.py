@@ -6,6 +6,7 @@ import os          # Pour créer des dossiers et gérer les fichiers
 import json        # Pour manipuler et sauvegarder les fichiers JSON
 import time        # Pour respecter la limite de requêtes de l'API
 import sys
+from api_config import get_twelve_data_api_key
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -130,7 +131,7 @@ commodities = {
 
 intervals = ["1day", "1week", "1month"]
 DELAI_ENTRE_REQUETES = 8  # L'offre Basic est limitée à 8 crédits par minute.
-api_key = "2743fa5eded04bc8813635dff566d298"
+api_key = get_twelve_data_api_key()
 # ================================
 # URL DE L'API JSON
 # ================================
@@ -231,4 +232,4 @@ for commodity_name, commodity_info in commodities.items():
                 print(f" Fichier cree '{commodity_name}' : '{interval}' sauvegardees dans '{chemin_fichier_json}'")
             
             except Exception as e:
-                print(f" Erreur lors du traitement de la ressource '{commodity_name}' - '{interval}': {e}")
+                print(f" Erreur lors du traitement de la ressource '{commodity_name}' - '{interval}': {e}")
