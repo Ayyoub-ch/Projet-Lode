@@ -296,10 +296,21 @@ if router_choice =="Accueil":
     st.header("Bienvenue sur Lode")
     
     st.markdown("""
-    Cette interface permet d'intéragir avec les APIs Open Data pour récupérer des données en lien
-    avec le cours des ressources comme les produits agricoles, les métaux précieux, les métaux industriels, l'énergie, les monnaies et les composants informatiques.
+    Cette interface s'adresse aux utilisateurs comme :
+    - des particuliers souhaitant vérifier le cours des ressources essentielles
+    - des entreprises souhaitant se mettre à jour sur les prix des matières premières, 
+    - des investisseurs et traders souhaitant suivre les tendances du marché. 
     
-    
+    Elle permet d'accéder à des données fiables et actualisées sur les ressources essentielles, en utilisant l'API Lode pour récupérer les informations nécessaires
+    sur le cours des ressources essentielles comme :
+    - les produits agricoles
+    - les métaux précieux
+    - les métaux industriels
+    - l'énergie
+    - les monnaies
+    - les composants informatiques
+
+
     ### Statut des APIs 
     """) 
     

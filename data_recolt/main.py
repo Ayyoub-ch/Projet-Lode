@@ -13,7 +13,7 @@ def main():
 
     for nom_script in scripts:
         script = dossier_scripts / nom_script
-        print(f"Exécution de {nom_script}...")
+        print(f"Execution de {nom_script}...")
         subprocess.run(
             [sys.executable, str(script)],
             cwd=racine_depot,
